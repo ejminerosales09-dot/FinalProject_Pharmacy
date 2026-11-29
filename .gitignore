@@ -1,0 +1,7 @@
+# NetBeans and Java build output
+/build/
+/dist/
+/nbproject/private/
+
+# Local account data
+/data/accounts.txt
