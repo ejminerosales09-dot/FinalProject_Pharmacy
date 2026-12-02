@@ -1,4 +1,4 @@
-
+// wip for receipt
 package medistockGui;
 
 import javax.swing.JButton;
