@@ -1,5 +1,5 @@
-
-import javax.swing.JButton;
+// ui for inventory(wip)
+import javax.swing.JButton; 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
