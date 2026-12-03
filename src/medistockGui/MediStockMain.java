@@ -16,8 +16,7 @@ public class MediStockMain extends javax.swing.JFrame {
     public MediStockMain() {
         initComponents();
 
-        // NetBeans Design view constructs this form too. Keep runtime-only
-        // setup out of Design view so its component preview can load safely.
+       
         if (java.beans.Beans.isDesignTime()) {
             return;
         }
@@ -36,11 +35,7 @@ public class MediStockMain extends javax.swing.JFrame {
        btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
- 
 
- 
-
-    /** Opens the workspace for the signed-in user. */
     public MediStockMain(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -761,7 +756,7 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlDashboardLayout.setHorizontalGroup(
             pnlDashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlDashboardLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(19, 19, 19)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -769,10 +764,10 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlDashboardLayout.setVerticalGroup(
             pnlDashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDashboardLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(pnlDashboardLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
                 .addComponent(jLabel8)
-                .addGap(16, 16, 16))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout contentPanelLayout = new javax.swing.GroupLayout(contentPanel);
@@ -815,7 +810,10 @@ public class MediStockMain extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
-        // TODO add your handling code here:
+       dispose();
+       MediStockMain dash = new MediStockMain();
+       dash.setLocationRelativeTo(null);
+       dash.setVisible(true);
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -834,19 +832,32 @@ public class MediStockMain extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        PointofSale pos = new PointofSale();
+        pos.setLocationRelativeTo(null);
+        pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
 
     private void btnInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventoryActionPerformed
-        // TODO add your handling code here:
+       dispose();
+       MedicineInventory inv = new MedicineInventory();
+       inv.setLocationRelativeTo(null);
+       inv.setVisible(true);
     }//GEN-LAST:event_btnInventoryActionPerformed
 
     private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        Prescription pr = new Prescription();
+        pr.setLocationRelativeTo(null);
+        pr.setVisible(true);
+        
     }//GEN-LAST:event_btnPrescriptionActionPerformed
 
     private void btnSaleReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaleReceiptActionPerformed
-        // TODO add your handling code here:
+      dispose();
+      SaleReceipt sr = new SaleReceipt();
+      sr.setLocationRelativeTo(null);
+      sr.setVisible(true);
     }//GEN-LAST:event_btnSaleReceiptActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed

@@ -421,7 +421,10 @@ public class PointofSale extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboardActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        MediStockMain main = new MediStockMain();
+        main.setLocationRelativeTo(null);
+        main.setVisible(true);
     }//GEN-LAST:event_btnDashboardActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -432,19 +435,27 @@ public class PointofSale extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_btnPOSActionPerformed
 
     private void btnInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventoryActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        MedicineInventory inv = new MedicineInventory();
+        inv.setLocationRelativeTo(null);
+        inv.setVisible(true);
     }//GEN-LAST:event_btnInventoryActionPerformed
 
     private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        Prescription rx = new Prescription();
+        rx.setLocationRelativeTo(null);
+        rx.setVisible(true);
     }//GEN-LAST:event_btnPrescriptionActionPerformed
 
     private void btnSaleReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaleReceiptActionPerformed
-        // TODO add your handling code here:
+        dispose();
+        SaleReceipt receipt = new SaleReceipt();
+        receipt.setLocationRelativeTo(null);
+        receipt.setVisible(true);
     }//GEN-LAST:event_btnSaleReceiptActionPerformed
 
     
