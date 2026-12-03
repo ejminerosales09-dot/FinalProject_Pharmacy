@@ -1,6 +1,8 @@
 
 package medistockGui;
 
+import medistockTheme.MediTheme;
+
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -35,9 +37,6 @@ public class SaleReceipt extends javax.swing.JFrame {
        btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
- 
-
- 
 
     /** Opens the workspace for the signed-in user. */
     public SaleReceipt(String displayName) {

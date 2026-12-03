@@ -1,6 +1,8 @@
 
 package medistockGui;
 
+import medistockTheme.MediTheme;
+
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Dimension;
