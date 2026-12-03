@@ -1,5 +1,6 @@
 // ui for inventory(wip)
-import javax.swing.JButton; 
+package medistockGui;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;

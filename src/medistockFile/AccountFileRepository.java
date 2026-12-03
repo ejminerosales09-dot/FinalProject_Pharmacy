@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import medistockModel.Account;
 
-//For account record
+/** Reads and writes account records in data/accounts.txt. */
 public final class AccountFileRepository {
     private static final Path ACCOUNT_FILE = Path.of("data", "accounts.txt");
     private final Object fileLock = new Object();
@@ -25,7 +25,7 @@ public final class AccountFileRepository {
         }
     }
 
-
+    /** Saves an account only when no account uses the same username. */
     public boolean saveIfUsernameAvailable(Account account) throws IOException {
         synchronized (fileLock) {
             boolean exists = readAccounts().stream().anyMatch(saved -> saved.getUsername().equalsIgnoreCase(account.getUsername()));

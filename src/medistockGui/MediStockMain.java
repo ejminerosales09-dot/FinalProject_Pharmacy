@@ -30,7 +30,6 @@ public class MediStockMain extends javax.swing.JFrame {
 
     private void installNavigationIcons() {
        btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
-       btnExpenses.setIcon(new FlatSVGIcon("mediResources/btnExpense.svg", 20, 20));
        btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
        btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
        btnInventory.setIcon(new FlatSVGIcon("mediResources/btnInvetoryIcon.svg", 20, 20));
@@ -71,7 +70,6 @@ public class MediStockMain extends javax.swing.JFrame {
         btnInventory = new javax.swing.JButton();
         btnPrescription = new javax.swing.JButton();
         btnSaleReceipt = new javax.swing.JButton();
-        btnExpenses = new javax.swing.JButton();
         lblWorkspace = new javax.swing.JLabel();
         contentPanel = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -290,19 +288,6 @@ public class MediStockMain extends javax.swing.JFrame {
             }
         });
 
-        btnExpenses.setBackground(new java.awt.Color(23, 53, 109));
-        btnExpenses.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
-        btnExpenses.setForeground(new java.awt.Color(255, 255, 255));
-        btnExpenses.setText("Expenses");
-        btnExpenses.setBorderPainted(false);
-        btnExpenses.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnExpenses.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnExpenses.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnExpensesActionPerformed(evt);
-            }
-        });
-
         lblWorkspace.setFont(new java.awt.Font("Segoe UI Black", 1, 16)); // NOI18N
         lblWorkspace.setForeground(new java.awt.Color(255, 255, 255));
         lblWorkspace.setText("MAIN WORKSPACE");
@@ -323,8 +308,7 @@ public class MediStockMain extends javax.swing.JFrame {
                             .addComponent(btnPOS, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnInventory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnExpenses, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(btnPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(sidebarPanelLayout.createSequentialGroup()
                         .addGap(31, 31, 31)
                         .addComponent(lblWorkspace)))
@@ -347,9 +331,7 @@ public class MediStockMain extends javax.swing.JFrame {
                 .addComponent(btnPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(btnExpenses, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(109, Short.MAX_VALUE))
+                .addContainerGap(157, Short.MAX_VALUE))
         );
 
         contentPanel.setBackground(new java.awt.Color(244, 247, 251));
@@ -395,11 +377,8 @@ public class MediStockMain extends javax.swing.JFrame {
                 .addGap(12, 12, 12)
                 .addGroup(pnlTransactionCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(pnlTransactionCardLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(jLabel4)
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlTransactionCardLayout.setVerticalGroup(
@@ -870,10 +849,6 @@ public class MediStockMain extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSaleReceiptActionPerformed
 
-    private void btnExpensesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExpensesActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnExpensesActionPerformed
-
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
@@ -886,7 +861,6 @@ public class MediStockMain extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
-    private javax.swing.JButton btnExpenses;
     private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnPOS;
     private javax.swing.JButton btnPrescription;
