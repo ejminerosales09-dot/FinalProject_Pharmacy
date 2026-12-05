@@ -1,4 +1,4 @@
-package medistockGui;
+package medistockService;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

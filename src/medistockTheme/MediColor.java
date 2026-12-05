@@ -1,4 +1,4 @@
-package medistockGui;
+package medistockTheme;
 
 import java.awt.Color;
 import java.awt.Font;

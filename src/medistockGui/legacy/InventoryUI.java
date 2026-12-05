@@ -1,3 +1,4 @@
+package medistockGui.legacy;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;

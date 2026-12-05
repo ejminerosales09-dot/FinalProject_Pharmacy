@@ -1,4 +1,4 @@
-package medistockGui;
+package medistockTheme;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Insets;
