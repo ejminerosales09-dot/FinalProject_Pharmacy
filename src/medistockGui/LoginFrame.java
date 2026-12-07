@@ -1,21 +1,25 @@
 package medistockGui;
 
-import medistockTheme.MediTheme;
-import medistockService.LoginService;
+import medistockFile.AccountFileRepository;
+import medistockModel.Account;
 
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.spec.InvalidKeySpecException;
+import java.util.Arrays;
+import java.util.Base64;
 import javax.swing.BorderFactory;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 
 
 public class LoginFrame extends javax.swing.JFrame {
-    private LoginService loginService;
-
-    private LoginService loginService() {
-        if (loginService == null) loginService = new LoginService();
-        return loginService;
-    }
+    static final int PASSWORD_HASH_BYTES = 32;
+    static final int PASSWORD_HASH_ITERATIONS = 120_000;
 
     public LoginFrame() {
         initComponents();
@@ -27,19 +31,61 @@ public class LoginFrame extends javax.swing.JFrame {
 
     private void signInButtonActionPerformed(java.awt.event.ActionEvent evt) {
         errorLabel.setText(" ");
-        LoginService.LoginResult result = loginService().authenticate(
-                usernameField.getText(), passwordField.getPassword());
-        if (!result.isSuccessful()) {
-            showError(result.getMessage());
+        String username = usernameField.getText().trim();
+        char[] password = passwordField.getPassword();
+        try {
+            if (username.isEmpty() || password.length == 0) {
+                showError("Enter your username and password.");
+                return;
+            }
+            Account account = authenticate(username, password);
+            if (account == null) {
+                showError("Incorrect username or password.");
+                passwordField.setText("");
+                passwordField.requestFocusInWindow();
+                return;
+            }
+
+            dispose();
+            MediStockMain mainWindow = new MediStockMain(account.getDisplayName());
+            mainWindow.setLocationRelativeTo(null);
+            mainWindow.setVisible(true);
+        } catch (IOException | IllegalArgumentException | IllegalStateException
+                | NoSuchAlgorithmException | InvalidKeySpecException exception) {
+            showError("Could not read data/accounts.txt.");
             passwordField.setText("");
             passwordField.requestFocusInWindow();
-            return;
+        } finally {
+            Arrays.fill(password, '\0');
         }
+    }
 
-        dispose();
-        MediStockMain mainWindow = new MediStockMain(result.getDisplayName());
-        mainWindow.setLocationRelativeTo(null);
-        mainWindow.setVisible(true);
+    private Account authenticate(String username, char[] password)
+            throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
+        Account account = new AccountFileRepository().findByUsername(username).orElse(null);
+        if (account == null) return null;
+        byte[] salt = Base64.getDecoder().decode(account.getPasswordSalt());
+        byte[] expectedHash = Base64.getDecoder().decode(account.getPasswordHash());
+        byte[] enteredHash = hashPassword(password, salt);
+        try {
+            return MessageDigest.isEqual(expectedHash, enteredHash) ? account : null;
+        } finally {
+            Arrays.fill(salt, (byte) 0);
+            Arrays.fill(expectedHash, (byte) 0);
+            Arrays.fill(enteredHash, (byte) 0);
+        }
+    }
+
+    static byte[] hashPassword(char[] password, byte[] salt)
+            throws NoSuchAlgorithmException, InvalidKeySpecException {
+        PBEKeySpec specification = new PBEKeySpec(password, salt, PASSWORD_HASH_ITERATIONS,
+                PASSWORD_HASH_BYTES * Byte.SIZE);
+        try {
+            return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+                    .generateSecret(specification).getEncoded();
+        } finally {
+            specification.clearPassword();
+        }
     }
 
     private void showError(String message) {
@@ -102,12 +148,12 @@ public class LoginFrame extends javax.swing.JFrame {
 
    
     public static void main(String[] args) {
-        MediTheme.install();
         java.awt.EventQueue.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
@@ -300,6 +346,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_usernameFieldActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    
     private javax.swing.JButton createAccountButton;
     private javax.swing.JLabel errorLabel;
     private javax.swing.JLabel instructionLabel;
@@ -315,4 +362,5 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JLabel welcomeLabel;
     // End of variables declaration//GEN-END:variables
+    
 }

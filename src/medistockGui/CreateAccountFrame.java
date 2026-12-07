@@ -1,23 +1,23 @@
 package medistockGui;
 
-import medistockTheme.MediTheme;
-import medistockService.LoginService;
+import medistockFile.AccountFileRepository;
+import medistockModel.Account;
 
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.security.spec.InvalidKeySpecException;
+import java.util.Arrays;
+import java.util.Base64;
 import javax.swing.BorderFactory;
 
-// Local account creation window. Accounts are saved in data/accounts.txt. 
 public class CreateAccountFrame extends javax.swing.JFrame {
     private final LoginFrame loginFrame;
-    private LoginService loginService;
-
-    private LoginService loginService() {
-        if (loginService == null) loginService = new LoginService();
-        return loginService;
-    }
+    private final SecureRandom secureRandom = new SecureRandom();
 
 
     public CreateAccountFrame() {
@@ -91,12 +91,12 @@ public class CreateAccountFrame extends javax.swing.JFrame {
 
 
     public static void main(String[] args) {
-        MediTheme.install();
         java.awt.EventQueue.invokeLater(() -> new CreateAccountFrame().setVisible(true));
     }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
@@ -256,20 +256,56 @@ public class CreateAccountFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void createButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createButtonActionPerformed
-        LoginService.RegistrationResult result = loginService().register(
-                usernameField.getText(), passwordField.getPassword(), confirmPasswordField.getPassword());
-        if (!result.isSuccessful()) {
-            showError(result.getMessage());
-            passwordField.setText("");
-            confirmPasswordField.setText("");
-            return;
+        String username = usernameField.getText().trim();
+        char[] password = passwordField.getPassword();
+        char[] confirmedPassword = confirmPasswordField.getPassword();
+        byte[] salt = null;
+        byte[] passwordHash = null;
+        try {
+            String validationMessage = validateAccount(username, password, confirmedPassword);
+            if (validationMessage != null) {
+                showError(validationMessage);
+                return;
+            }
+
+            salt = new byte[16];
+            secureRandom.nextBytes(salt);
+            passwordHash = LoginFrame.hashPassword(password, salt);
+            Account account = new Account(username, username,
+                    Base64.getEncoder().encodeToString(salt),
+                    Base64.getEncoder().encodeToString(passwordHash));
+            if (!new AccountFileRepository().saveIfUsernameAvailable(account)) {
+                showError("That username is already in use.");
+                return;
+            }
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Account created. You can now sign in with " + username + ".",
+                    "MediStock", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            if (loginFrame != null) loginFrame.prefillUsername(username);
+            returnToLogin();
+        } catch (IOException | IllegalArgumentException | IllegalStateException
+                | NoSuchAlgorithmException | InvalidKeySpecException exception) {
+            showError("Could not save the account to data/accounts.txt.");
+        } finally {
+            Arrays.fill(password, '\0');
+            Arrays.fill(confirmedPassword, '\0');
+            if (salt != null) Arrays.fill(salt, (byte) 0);
+            if (passwordHash != null) Arrays.fill(passwordHash, (byte) 0);
         }
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Account created. You can now sign in with " + result.getUsername() + ".",
-                "MediStock", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-        if (loginFrame != null) loginFrame.prefillUsername(result.getUsername());
-        returnToLogin();
     }//GEN-LAST:event_createButtonActionPerformed
+
+    private String validateAccount(String username, char[] password, char[] confirmedPassword) {
+        if (username.isEmpty() || password.length == 0 || confirmedPassword.length == 0) {
+            return "Complete every field.";
+        }
+        if (!username.matches("[A-Za-z0-9_.-]{3,30}")) {
+            return "Username needs 3 to 30 letters, numbers, dots, dashes, or underscores.";
+        }
+        if (password.length < 8) return "Password must have at least 8 characters.";
+        if (!Arrays.equals(password, confirmedPassword)) return "Passwords do not match.";
+        return null;
+    }
 
     private void showError(String message) {
         statusLabel.setText(message);
@@ -286,6 +322,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    
     private javax.swing.JPasswordField confirmPasswordField;
     private javax.swing.JLabel confirmPasswordLabel;
     private javax.swing.JButton createButton;
@@ -301,4 +338,5 @@ public class CreateAccountFrame extends javax.swing.JFrame {
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;
     // End of variables declaration//GEN-END:variables
+    
 }

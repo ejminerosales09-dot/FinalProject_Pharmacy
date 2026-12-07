@@ -1,7 +1,6 @@
 
 package medistockGui;
 
-import medistockTheme.MediTheme;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
@@ -42,6 +41,7 @@ public class Prescription extends javax.swing.JFrame {
  
 
     /** Opens the workspace for the signed-in user. */
+                                                      
     public Prescription(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -52,6 +52,7 @@ public class Prescription extends javax.swing.JFrame {
   
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    
     private void initComponents() {
 
         jPanel2 = new javax.swing.JPanel();
@@ -438,7 +439,7 @@ public class Prescription extends javax.swing.JFrame {
 
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
         dispose();
-        PointofSale pos = new PointofSale();
+        PointofSaleFrame pos = new PointofSaleFrame();
         pos.setLocationRelativeTo(null);
         pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
@@ -462,11 +463,11 @@ public class Prescription extends javax.swing.JFrame {
 
     
     public static void main(String args[]) {
-        MediTheme.install();
         java.awt.EventQueue.invokeLater(() -> new Prescription().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnPOS;
@@ -493,4 +494,5 @@ public class Prescription extends javax.swing.JFrame {
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
     // End of variables declaration//GEN-END:variables
+    
 }

@@ -1,7 +1,6 @@
 
 package medistockGui;
 
-import medistockTheme.MediTheme;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
@@ -827,15 +826,17 @@ public class MediStockMain extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
         dispose();
-        PointofSale pos = new PointofSale();
+        PointofSaleFrame pos = new PointofSaleFrame();
         pos.setLocationRelativeTo(null);
         pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
@@ -864,11 +865,11 @@ public class MediStockMain extends javax.swing.JFrame {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_jButton4ActionPerformed
 
     
     public static void main(String args[]) {
-        MediTheme.install();
         java.awt.EventQueue.invokeLater(() -> new MediStockMain().setVisible(true));
     }
 
@@ -933,4 +934,5 @@ public class MediStockMain extends javax.swing.JFrame {
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
     // End of variables declaration//GEN-END:variables
+    
 }

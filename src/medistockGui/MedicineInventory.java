@@ -1,13 +1,28 @@
 
 package medistockGui;
 
-import medistockTheme.MediTheme;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.regex.Pattern;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.RowFilter;
 import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 
 public class MedicineInventory extends javax.swing.JFrame {
@@ -27,8 +42,11 @@ public class MedicineInventory extends javax.swing.JFrame {
         setSize(800, 600);
         setLocationRelativeTo(null);
         installNavigationIcons();
-    }
+     
+  
 
+    }
+   
     private void installNavigationIcons() {
        btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
        btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
@@ -41,7 +59,7 @@ public class MedicineInventory extends javax.swing.JFrame {
 
  
 
-    /** Opens the workspace for the signed-in user. */
+                                                      
     public MedicineInventory(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -52,6 +70,7 @@ public class MedicineInventory extends javax.swing.JFrame {
   
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    
     private void initComponents() {
 
         jPanel2 = new javax.swing.JPanel();
@@ -143,7 +162,7 @@ public class MedicineInventory extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(109, 124, 144));
         jLabel2.setText("Pharmacy Operation /");
 
-        jLabel5.setText("Point of Sale");
+        jLabel5.setText("Medicine Inventory");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -173,7 +192,7 @@ public class MedicineInventory extends javax.swing.JFrame {
             .addGroup(topbarPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 213, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 177, Short.MAX_VALUE)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         topbarPanelLayout.setVerticalGroup(
@@ -438,12 +457,13 @@ public class MedicineInventory extends javax.swing.JFrame {
 
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
         dispose();
-        PointofSale pos = new PointofSale();
+        PointofSaleFrame pos = new PointofSaleFrame();
         pos.setLocationRelativeTo(null);
         pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
 
     private void btnInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventoryActionPerformed
+        
     }//GEN-LAST:event_btnInventoryActionPerformed
 
     private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
@@ -462,11 +482,11 @@ public class MedicineInventory extends javax.swing.JFrame {
 
     
     public static void main(String args[]) {
-        MediTheme.install();
         java.awt.EventQueue.invokeLater(() -> new MedicineInventory().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnPOS;
@@ -493,4 +513,5 @@ public class MedicineInventory extends javax.swing.JFrame {
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
     // End of variables declaration//GEN-END:variables
+    
 }
