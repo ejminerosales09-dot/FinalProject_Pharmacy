@@ -6,3 +6,4 @@
 # Local account and sales data
 /data/*
 !/data/prescriptions.txt
+!/data/default-accounts.txt

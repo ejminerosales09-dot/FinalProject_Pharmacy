@@ -4,7 +4,6 @@
 package medistockGui;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
@@ -26,9 +25,7 @@ public class CartItemPanel extends javax.swing.JPanel {
         void onRemoveRequested(CartItemPanel panel, CartItem item);
     }
 
-    private static final Color RX_PENDING_COLOR = new Color(192, 57, 43);
-    private static final Color RX_VERIFIED_COLOR = new Color(30, 130, 76);
-    private static final Color NORMAL_DETAIL_COLOR = new Color(102, 102, 102);   
+    private static final Color DETAIL_COLOR = new Color(102, 102, 102);
     
     private CartItem item;
     private Listener listener;
@@ -59,24 +56,10 @@ public class CartItemPanel extends javax.swing.JPanel {
         }
         Medicine medicine = item.getMedicine();
         medName.setText(medicine.getDisplayName());
-        //f
-        String details = medicine.getMedicineId() + " - " + medicine.getGenericName()
-                + " - " + formatPeso(item.getUnitPrice()) + " each";
-        Color detailColor = NORMAL_DETAIL_COLOR;
-        int fontStyle = Font.PLAIN;
-        if (item.isPrescriptionRequired()) {
-            fontStyle = Font.BOLD;
-            if (item.isPrescriptionCleared()) {
-                details += "  |  Rx verified: " + item.getVerifiedPrescription();
-                detailColor = RX_VERIFIED_COLOR;
-            } else {
-                details += "  |  Rx required";
-                detailColor = RX_PENDING_COLOR;
-            }
-        }
-        medIdUnitPriceLabel.setText(details);
-        medIdUnitPriceLabel.setForeground(detailColor);
-        medIdUnitPriceLabel.setFont(medIdUnitPriceLabel.getFont().deriveFont(fontStyle));
+        medIdUnitPriceLabel.setText(medicine.getMedicineId() + " - "
+                + medicine.getGenericName() + " - "
+                + formatPeso(item.getUnitPrice()) + " each");
+        medIdUnitPriceLabel.setForeground(DETAIL_COLOR);
 
         lblTotalValue.setText(formatPeso(item.getLineTotal()));
         syncSpinner(item.getQuantity());

@@ -1,0 +1,2 @@
+admin|MediStock Admin|bFKdeKxXLLjz/5EyeWUGlQ==|NongZNRDDuBuV8l4gn/mwnyXXtKl8m3FK1XWFgeoZVU=|ADMIN
+pharmacy|Pharmacy|8AdUjuomdu/bYEotmd0KyA==|XB9axMDVWTRIXjBGMQRZR9WhuT+iCOBcYZCRnXqaH9E=|PHARMACIST

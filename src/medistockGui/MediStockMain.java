@@ -98,8 +98,6 @@ public class MediStockMain extends javax.swing.JFrame {
     private void installNavigationIcons() {
        btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
        btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
-       btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
-   
        btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
@@ -138,7 +136,6 @@ public class MediStockMain extends javax.swing.JFrame {
         btnDashboard = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         btnPOS = new javax.swing.JButton();
-        btnPrescription = new javax.swing.JButton();
         btnSaleReceipt = new javax.swing.JButton();
         lblWorkspace = new javax.swing.JLabel();
         contentPanel = new javax.swing.JPanel();
@@ -308,19 +305,6 @@ public class MediStockMain extends javax.swing.JFrame {
             }
         });
 
-        btnPrescription.setBackground(new java.awt.Color(23, 53, 109));
-        btnPrescription.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
-        btnPrescription.setForeground(new java.awt.Color(255, 255, 255));
-        btnPrescription.setText("Prescription");
-        btnPrescription.setBorderPainted(false);
-        btnPrescription.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnPrescription.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnPrescription.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPrescriptionActionPerformed(evt);
-            }
-        });
-
         btnSaleReceipt.setBackground(new java.awt.Color(23, 53, 109));
         btnSaleReceipt.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         btnSaleReceipt.setForeground(new java.awt.Color(255, 255, 255));
@@ -352,8 +336,7 @@ public class MediStockMain extends javax.swing.JFrame {
                         .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnPOS, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(sidebarPanelLayout.createSequentialGroup()
                         .addGap(31, 31, 31)
                         .addComponent(lblWorkspace)))
@@ -370,11 +353,9 @@ public class MediStockMain extends javax.swing.JFrame {
                 .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnPOS, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(btnPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
+                .addGap(2, 2, 2)
                 .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(205, Short.MAX_VALUE))
+                .addContainerGap(254, Short.MAX_VALUE))
         );
 
         contentPanel.setBackground(new java.awt.Color(244, 247, 251));
@@ -570,11 +551,7 @@ public class MediStockMain extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+
             },
             new String [] {
                 "RECEIPT", "CUSTOMER", "PAYMENT", "DATE"
@@ -759,14 +736,6 @@ public class MediStockMain extends javax.swing.JFrame {
         pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
 
-    private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
-        dispose();
-        Prescription pr = new Prescription();
-        pr.setLocationRelativeTo(null);
-        pr.setVisible(true);
-        
-    }//GEN-LAST:event_btnPrescriptionActionPerformed
-
     private void btnSaleReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaleReceiptActionPerformed
       dispose();
       SaleReceipt sr = new SaleReceipt();
@@ -787,7 +756,6 @@ public class MediStockMain extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnPOS;
-    private javax.swing.JButton btnPrescription;
     private javax.swing.JButton btnSaleReceipt;
     private javax.swing.JPanel contentPanel;
     private javax.swing.JLabel itemSoldValue;

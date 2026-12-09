@@ -13,12 +13,11 @@ public class Medicine {
     private final String dosageForm;
     private final String category;
     private final BigDecimal sellingPrice;
-    private final boolean prescriptionRequired;
 
 
     public Medicine(String medicineId, String brandName, String genericName,
                     String strength, String dosageForm, String category,
-                    BigDecimal sellingPrice, boolean prescriptionRequired) {
+                    BigDecimal sellingPrice) {
         
         this.medicineId = medicineId.trim();
         this.brandName = brandName.trim();
@@ -27,7 +26,6 @@ public class Medicine {
         this.dosageForm = dosageForm.trim();
         this.category = category.trim();
         this.sellingPrice = sellingPrice;
-        this.prescriptionRequired = prescriptionRequired;
 
        
     }
@@ -51,9 +49,6 @@ public class Medicine {
     }
     public BigDecimal getSellingPrice() {
         return sellingPrice; 
-    }
-    public boolean isPrescriptionRequired() {
-        return prescriptionRequired; 
     }
     public String getDisplayName() { return brandName + " " + strength; }
 

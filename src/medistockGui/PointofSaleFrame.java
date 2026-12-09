@@ -6,24 +6,17 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
 import java.util.List;
-import java.util.ArrayList;
 import medistockModel.Medicine;
 import medistockModel.MedicineData;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Rectangle;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Optional;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -33,78 +26,22 @@ import javax.swing.JPanel;
 import javax.swing.JViewport;
 import javax.swing.Scrollable;
 import javax.swing.SwingUtilities;
-import medistockFile.PrescriptionFileRepository;
 import medistockModel.CartItem;
 import medistockModel.PosCart;
+import medistockModel.PosService;
 import java.math.BigDecimal;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 public class PointofSaleFrame extends javax.swing.JFrame {
-    private static final BigDecimal VAT_RATE = new BigDecimal("0.12");
-    private static final Path SALES_FILE = Path.of("data", "sales.txt");
-    private static final List<SaleRecord> SALES = new ArrayList<>();
-
-    // Load saved sales before the dashboard or history reads them.
-    static {
-        try {
-            loadSales();
-        } catch (IOException exception) {
-            throw new ExceptionInInitializerError(exception);
-        }
-    }
-
     public record SaleRecord(String receiptNo, String customer, String payment,
                              BigDecimal total, int itemCount, LocalDate saleDate) { }
 
     public static List<SaleRecord> getSales() {
-        return List.copyOf(SALES);
-    }
-
-    // Read the pipe-separated sales file into the in-memory list.
-    private static void loadSales() throws IOException {
-        Files.createDirectories(SALES_FILE.getParent());
-        if (Files.notExists(SALES_FILE)) {
-            Files.createFile(SALES_FILE);
-        }
-        for (String line : Files.readAllLines(SALES_FILE, StandardCharsets.UTF_8)) {
-            String[] fields = line.split("\\|", -1);
-            if (fields.length != 6) {
-                continue;
-            }
-            SALES.add(new SaleRecord(
-                    decodeSaleField(fields[0]),
-                    decodeSaleField(fields[1]),
-                    decodeSaleField(fields[2]),
-                    new BigDecimal(fields[3]),
-                    Integer.parseInt(fields[4]),
-                    LocalDate.parse(fields[5])));
-        }
-    }
-
-    // Append one completed sale so earlier receipts remain unchanged.
-    private static void saveSale(SaleRecord sale) throws IOException {
-        String line = String.join("|",
-                encodeSaleField(sale.receiptNo()),
-                encodeSaleField(sale.customer()),
-                encodeSaleField(sale.payment()),
-                sale.total().toPlainString(),
-                Integer.toString(sale.itemCount()),
-                sale.saleDate().toString());
-        Files.writeString(SALES_FILE, line + System.lineSeparator(),
-                StandardCharsets.UTF_8, StandardOpenOption.CREATE,
-                StandardOpenOption.APPEND);
-    }
-
-    // Store text fields safely when they contain separators or newlines.
-    private static String encodeSaleField(String value) {
-        return java.util.Base64.getUrlEncoder().withoutPadding()
-                .encodeToString(value.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static String decodeSaleField(String value) {
-        return new String(java.util.Base64.getUrlDecoder().decode(value),
-                StandardCharsets.UTF_8);
+        return PosService.getSales().stream()
+                .map(sale -> new SaleRecord(sale.receiptNo(), sale.customer(), sale.payment(),
+                        sale.total(), sale.itemCount(), sale.saleDate()))
+                .toList();
     }
 
     private static final java.util.logging.Logger logger
@@ -173,7 +110,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private void installNavigationIcons() {
         btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
         btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
-        btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
 
         btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
@@ -197,7 +133,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         btnDashboard = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         btnPOS = new javax.swing.JButton();
-        btnPrescription = new javax.swing.JButton();
         btnSaleReceipt = new javax.swing.JButton();
         lblWorkspace = new javax.swing.JLabel();
         contentPanel = new javax.swing.JPanel();
@@ -241,7 +176,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         discountIdNo = new javax.swing.JTextField();
         customerNameTxFd = new javax.swing.JTextField();
         cbDiscountType = new javax.swing.JComboBox<>();
-        prescriptioRequired = new javax.swing.JTextField();
         cbPaymentMethod = new javax.swing.JComboBox<>();
         cashRecievedTxt = new javax.swing.JTextField();
         jPanel12 = new javax.swing.JPanel();
@@ -254,7 +188,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -317,19 +250,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             }
         });
 
-        btnPrescription.setBackground(new java.awt.Color(23, 53, 109));
-        btnPrescription.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
-        btnPrescription.setForeground(new java.awt.Color(255, 255, 255));
-        btnPrescription.setText("Prescription");
-        btnPrescription.setBorderPainted(false);
-        btnPrescription.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnPrescription.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnPrescription.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPrescriptionActionPerformed(evt);
-            }
-        });
-
         btnSaleReceipt.setBackground(new java.awt.Color(23, 53, 109));
         btnSaleReceipt.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         btnSaleReceipt.setForeground(new java.awt.Color(255, 255, 255));
@@ -361,8 +281,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                         .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnPOS, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(sidebarPanelLayout.createSequentialGroup()
                         .addGap(31, 31, 31)
                         .addComponent(lblWorkspace)))
@@ -379,8 +298,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                 .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnPOS, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(3, 3, 3)
-                .addComponent(btnPrescription, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(3, 3, 3)
                 .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -735,13 +652,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
         cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PWD(20%)", "Senior Citizen(20%)", " " }));
 
-        prescriptioRequired.setText("Rx");
-        prescriptioRequired.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                prescriptioRequiredActionPerformed(evt);
-            }
-        });
-
         cbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "GCash", "Maya", "Debit / Credit Card", "Bank tranfer" }));
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
@@ -806,8 +716,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
         jLabel12.setText("Payment Method");
 
-        jLabel13.setText("Prescription");
-
         jLabel14.setText("Cash received");
 
         javax.swing.GroupLayout cartPnlLayout = new javax.swing.GroupLayout(cartPnl);
@@ -834,24 +742,19 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel14)
                     .addComponent(jLabel9)
-                    .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(customerNameTxFd, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(cartPnlLayout.createSequentialGroup()
-                                .addComponent(prescriptioRequired, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
-                                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel10)
-                                    .addComponent(jLabel13))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel11)
-                                    .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel12))))
-                        .addComponent(cashRecievedTxt, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(customerNameTxFd, javax.swing.GroupLayout.DEFAULT_SIZE, 326, Short.MAX_VALUE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
+                            .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel10)
+                                .addComponent(jLabel11))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel12)
+                                .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(cashRecievedTxt, javax.swing.GroupLayout.DEFAULT_SIZE, 326, Short.MAX_VALUE)
+                        .addComponent(discountIdNo)))
                 .addGap(20, 20, 20))
         );
         cartPnlLayout.setVerticalGroup(
@@ -876,19 +779,15 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                 .addGap(7, 7, 7)
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
-                    .addComponent(jLabel11))
+                    .addComponent(jLabel12))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(7, 7, 7)
-                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel12)
-                    .addComponent(jLabel13))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(prescriptioRequired, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(7, 7, 7)
+                .addComponent(jLabel11)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -976,13 +875,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private void btnPOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOSActionPerformed
     }//GEN-LAST:event_btnPOSActionPerformed
 
-    private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
-        dispose();
-        Prescription rx = new Prescription();
-        rx.setLocationRelativeTo(null);
-        rx.setVisible(true);
-    }//GEN-LAST:event_btnPrescriptionActionPerformed
-
     private void btnSaleReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaleReceiptActionPerformed
         dispose();
         SaleReceipt receipt = new SaleReceipt();
@@ -998,10 +890,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_discountIdNoActionPerformed
 
-    private void prescriptioRequiredActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_prescriptioRequiredActionPerformed
-
-    }//GEN-LAST:event_prescriptioRequiredActionPerformed
-
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new PointofSaleFrame().setVisible(true));
     }
@@ -1013,7 +901,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnCompleteSale;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnPOS;
-    private javax.swing.JButton btnPrescription;
     private javax.swing.JButton btnSaleReceipt;
     private javax.swing.JPanel cartItem;
     private javax.swing.JPanel cartPnl;
@@ -1033,7 +920,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -1061,7 +947,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblWorkspace;
     private javax.swing.JPanel pnlMedCatalog;
     private javax.swing.JPanel pnlWorkspace;
-    private javax.swing.JTextField prescriptioRequired;
     private javax.swing.JPanel productlistGrid;
     private javax.swing.JScrollPane scrollCartItem;
     private javax.swing.JTextField searchBarPos;
@@ -1122,9 +1007,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
     private static final int CART_ROW_GAP = 6;
 
-    private static final java.util.Set<String> BLOCKED_RX_STATUSES = java.util.Set.of(
-            "EXPIRED", "CANCELLED", "CANCELED", "COMPLETED", "FULFILLED", "VOIDED");
-
     private static final class CartListPanel extends JPanel implements Scrollable {
 
         CartListPanel() {
@@ -1159,6 +1041,10 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     }
 
     private void setupCart() {
+
+        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"None", "Senior Citizen (20%)", "PWD (20%)"}));
+        discountLbl.setText("Discount");
 
         cartItem.removeAll();
         cartItem.setPreferredSize(null);
@@ -1247,88 +1133,44 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         refreshSummary();
     }
 
-    //Discount and change
-    // Senior/PWD prices are treated as VAT-exempt before the 20% discount.
     private boolean isSeniorOrPwd() {
         String type = String.valueOf(cbDiscountType.getSelectedItem());
-        return type.startsWith("PWD") || type.startsWith("Senior");
+        return type.startsWith("Senior") || type.startsWith("PWD");
     }
 
-    // Extract the VAT-exclusive amount from the VAT-inclusive shelf prices.
-    private BigDecimal getVatExemptSales() {
-        if (!isSeniorOrPwd()) {
-            return BigDecimal.ZERO;
-        }
-        return cart.getSubtotal().divide(BigDecimal.ONE.add(VAT_RATE), 2,
-                java.math.RoundingMode.HALF_UP);
-    }
-
-    private BigDecimal getDiscountAmount() {
-        if (!isSeniorOrPwd()) {
-            return BigDecimal.ZERO;
-        }
-        return getVatExemptSales().multiply(new BigDecimal("0.20"))
-                .setScale(2, java.math.RoundingMode.HALF_UP);
-    }
-
-    private BigDecimal getDiscountedTotal() {
-        BigDecimal amountBeforeDiscount = isSeniorOrPwd()
-                ? getVatExemptSales() : cart.getSubtotal();
-        return amountBeforeDiscount.subtract(getDiscountAmount());
-    }
-
-    // Extract VAT from VAT-inclusive prices after any regular discount.
-    private BigDecimal getVatAmount() {
-        if (isSeniorOrPwd()) {
-            return BigDecimal.ZERO;
-        }
-        return getDiscountedTotal().subtract(getVatableSales());
-    }
-
-    private BigDecimal getVatableSales() {
-        if (isSeniorOrPwd()) {
-            return BigDecimal.ZERO;
-        }
-        return getDiscountedTotal().divide(BigDecimal.ONE.add(VAT_RATE), 2,
-                java.math.RoundingMode.HALF_UP);
-    }
-
-    // Prices already include VAT, so tax is not added a second time.
-    private BigDecimal getTotalDue() {
-        return getDiscountedTotal();
+    private PosService.Totals calculateTotals() {
+        return PosService.calculateTotals(cart.getSubtotal(), isSeniorOrPwd());
     }
 
     private BigDecimal getCashReceived() {
         try {
             return new BigDecimal(cashRecievedTxt.getText().trim());
-        } catch (NumberFormatException ex) {
+        } catch (NumberFormatException exception) {
             return null;
         }
     }
 
     private void updatePaymentSummary() {
-        String discount = CartItemPanel.formatPeso(getDiscountAmount());
+        PosService.Totals totals = calculateTotals();
+        String discount = CartItemPanel.formatPeso(totals.discount());
         discountAmountValue.setText(discount);
         DiscountValue.setText(discount);
 
-        BigDecimal cashReceived = getCashReceived();
-        BigDecimal change = cashReceived == null
+        BigDecimal cash = getCashReceived();
+        BigDecimal change = cash == null
                 ? BigDecimal.ZERO
-                : cashReceived.subtract(getTotalDue()).max(BigDecimal.ZERO);
+                : cash.subtract(totals.totalDue()).max(BigDecimal.ZERO);
         changeValue.setText(CartItemPanel.formatPeso(change));
     }
 
     private void refreshSummary() {
         int units = cart.getTotalItemCount();
-        int rxLines = cart.getPrescriptionItemCount();
-
-        String text = units + (units == 1 ? " item" : " items") + " in the cart";
-        if (rxLines > 0) {
-            text += "  |  " + rxLines + " Rx";
-        }
-        lblTotalItem.setText(text);
-        subtotalValue.setText(CartItemPanel.formatPeso(cart.getSubtotal()));
-        totalDueValue.setText(CartItemPanel.formatPeso(getTotalDue()));
+        lblTotalItem.setText(units + (units == 1 ? " item" : " items") + " in the cart");
+        PosService.Totals totals = calculateTotals();
+        subtotalValue.setText(CartItemPanel.formatPeso(totals.subtotal()));
+        discountAmountValue.setText(CartItemPanel.formatPeso(totals.discount()));
+        DiscountValue.setText(CartItemPanel.formatPeso(totals.discount()));
+        totalDueValue.setText(CartItemPanel.formatPeso(totals.totalDue()));
         updatePaymentSummary();
     }
 
@@ -1339,192 +1181,56 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         }
     }
 
-    // Checkout
     private void completeSale() {
         if (cart.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "The cart is empty. Click a medicine to add it first.",
-                    "Nothing to check out", JOptionPane.INFORMATION_MESSAGE);
+            showError("The cart is empty. Click a medicine to add it first.");
             return;
         }
-        if (!verifyPrescriptions()) {
-            return; // the cart is left exactly as it was
-        }
-        proceedToCheckout();
-    }
 
-    //Asking prescriptionID
-    private boolean verifyPrescriptions() {
-        List<CartItem> pending = cart.getUnverifiedPrescriptionItems();
-        if (pending.isEmpty()) {
-            return true;
-        }
-
-        PrescriptionFileRepository repository;
-        try {
-            repository = new PrescriptionFileRepository();
-        } catch (IllegalStateException ex) {
-            JOptionPane.showMessageDialog(this,
-                    "Prescription records could not be opened.\n" + ex.getMessage(),
-                    "Prescription verification", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-
-        for (CartItem line : pending) {
-            if (!verifyPrescriptionLine(repository, line)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private boolean verifyPrescriptionLine(PrescriptionFileRepository repository, CartItem line) {
-        // The "Rx" text field is only used as a starting value, never overwritten.
-        String suggestion = prescriptioRequired.getText().trim();
-        if (suggestion.equalsIgnoreCase("Rx")) {
-            suggestion = "";
-        }
-
-        String message = "Prescription required for " + line.getMedicine().getDisplayName()
-                + " (quantity " + line.getQuantity() + ").\nEnter the prescription ID:";
-
-        while (true) {
-            Object answer = JOptionPane.showInputDialog(this, message, "Prescription verification",
-                    JOptionPane.QUESTION_MESSAGE, null, null, suggestion);
-            if (answer == null) {
-                return false; // cancelled
-            }
-            String id = answer.toString().trim();
-            String problem = findPrescriptionProblem(repository, id, line);
-            if (problem == null) {
-                line.markPrescriptionVerified(id);
-                CartItemPanel row = cartRows.get(line);
-                if (row != null) {
-                    row.refresh();
-                }
-                return true;
-            }
-            message = problem + "\n\nEnter a valid prescription ID for "
-                    + line.getMedicine().getDisplayName() + ":";
-            suggestion = id;
-        }
-    }
-
-    // Returns why the prescription cannot cover this cart line, or null if it can. 
-    private String findPrescriptionProblem(PrescriptionFileRepository repository, String id, CartItem line) {
-        if (id.isEmpty()) {
-            return "A prescription ID is required.";
-        }
-
-        Optional<medistockModel.Prescription> found;
-        try {
-            found = repository.findById(id);
-        } catch (IOException | RuntimeException ex) {
-            return "Prescription records could not be read: " + ex.getMessage();
-        }
-        if (found.isEmpty()) {
-            return "No prescription with ID \"" + id + "\" was found.";
-        }
-
-        medistockModel.Prescription rx = found.get();
-        Medicine medicine = line.getMedicine();
-
-        String status = rx.getStatus() == null ? "" : rx.getStatus().trim();
-        if (BLOCKED_RX_STATUSES.contains(status.toUpperCase(Locale.ROOT))) {
-            return "Prescription " + rx.getPrescriptionId() + " is " + status.toLowerCase(Locale.ROOT) + ".";
-        }
-
-        // Expiry is checked only when it is stored as yyyy-MM-dd.
-        if (rx.getExpiryDate() != null) {
-            try {
-                if (LocalDate.parse(rx.getExpiryDate().trim()).isBefore(LocalDate.now())) {
-                    return "Prescription " + rx.getPrescriptionId() + " expired on " + rx.getExpiryDate().trim() + ".";
-                }
-            } catch (DateTimeParseException ignored) {
-                // Unknown date format: skip the expiry check.
-            }
-        }
-
-        String prescribed = rx.getMedicineName() == null ? "" : rx.getMedicineName().trim().toLowerCase(Locale.ROOT);
-        boolean sameMedicine = !prescribed.isEmpty()
-                && (prescribed.contains(medicine.getBrandName().toLowerCase(Locale.ROOT))
-                || prescribed.contains(medicine.getGenericName().toLowerCase(Locale.ROOT)));
-        if (!sameMedicine) {
-            return "Prescription " + rx.getPrescriptionId() + " is for \"" + rx.getMedicineName()
-                    + "\", not " + medicine.getDisplayName() + ".";
-        }
-
-        if (rx.getRemainingQuantity() < line.getQuantity()) {
-            return "Prescription " + rx.getPrescriptionId() + " has only " + rx.getRemainingQuantity()
-                    + " unit(s) left, but the cart has " + line.getQuantity() + ".";
-        }
-        return null;
-    }
-
-    //Cart is non-empty and every Rx line is verified. Opens the receipt screen.
-    private void proceedToCheckout() {
-        BigDecimal discount = getDiscountAmount();
-        if (discount.signum() > 0 && discountIdNo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Enter the Senior/PWD ID number to apply the discount.",
-                    "Discount ID required", JOptionPane.ERROR_MESSAGE);
+        PosService.Totals totals = calculateTotals();
+        if (totals.discount().signum() > 0 && discountIdNo.getText().trim().isEmpty()) {
+            showError("Enter the Senior/PWD ID number to apply the discount.");
             discountIdNo.requestFocusInWindow();
             return;
         }
 
-        BigDecimal cashReceived = getCashReceived();
-        if (cashReceived == null) {
-            JOptionPane.showMessageDialog(this,
-                    "Enter a valid amount received.",
-                    "Invalid payment amount", JOptionPane.ERROR_MESSAGE);
+        BigDecimal cash = getCashReceived();
+        if (cash == null) {
+            showError("Enter a valid amount received.");
+            return;
+        }
+        if (cash.compareTo(totals.totalDue()) < 0) {
+            showError("Amount received is less than the total due.");
             return;
         }
 
-        BigDecimal taxableSales = getVatableSales();
-        BigDecimal vatAmount = getVatAmount();
-        BigDecimal vatExemptSales = getVatExemptSales();
-        BigDecimal total = getTotalDue();
-        if (cashReceived.compareTo(total) < 0) {
-            JOptionPane.showMessageDialog(this,
-                    "Amount received is less than the total due.",
-                    "Insufficient payment", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-// Get customer name
         String customer = customerNameTxFd.getText().trim();
+        if (customer.isEmpty()) customer = "Walk-in Customer";
+        String payment = String.valueOf(cbPaymentMethod.getSelectedItem());
 
-        if (customer.isEmpty()) {
-            customer = "Walk-in Customer";
-        }
-
-// Get payment method
-        String payment
-                = String.valueOf(cbPaymentMethod.getSelectedItem());
-
-// Generate receipt number
-        String receiptNo
-                = "R-" + System.currentTimeMillis();
-
-        // Write to disk before updating the in-memory sales list.
-        SaleRecord sale = new SaleRecord(receiptNo, customer, payment, total,
-                cart.getTotalItemCount(), LocalDate.now());
+        PosService.SaleRecord sale;
         try {
-            saveSale(sale);
+            sale = PosService.recordSale(customer, payment, totals.totalDue(), cart.getTotalItemCount());
         } catch (IOException exception) {
-            JOptionPane.showMessageDialog(this,
-                    "Could not save the sale. The receipt was not completed.",
-                    "Save error", JOptionPane.ERROR_MESSAGE);
+            showError("Could not save the sale: " + exception.getMessage());
             return;
         }
-        SALES.add(sale);
-        
+
         printReceipt receipt = new printReceipt();
-        receipt.setSaleData(cart, receiptNo, customer,
-                String.valueOf(cbPaymentMethod.getSelectedItem()),
-                cashReceived, discount, total, taxableSales, vatAmount,
-                vatExemptSales);
+        receipt.setSaleData(cart, sale.receiptNo(), customer, payment, cash,
+                totals.discount(), totals.totalDue(), totals.vatableSales(),
+                totals.vat(), totals.vatExemptSales());
         receipt.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         receipt.setLocationRelativeTo(this);
         receipt.setVisible(true);
+
+        cart.clear();
+        cashRecievedTxt.setText("");
+        discountIdNo.setText("");
+        refreshCart();
+    }
+
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "POS Notice", JOptionPane.WARNING_MESSAGE);
     }
 }

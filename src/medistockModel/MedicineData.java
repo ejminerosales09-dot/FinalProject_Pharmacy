@@ -9,131 +9,131 @@ public class MedicineData {
     public static List<Medicine> getDefaultMedicines() {
         List<Medicine> medicine = new ArrayList<>();
 
-        // Arrangement: medicineId, brandName, genericName, strength, dosageForm, category, sellingPrice, prescriptionRequired
+        // Arrangement: medicineId, brandName, genericName, strength, dosageForm, category, sellingPrice
         medicine.add(new Medicine(
                 "M001", "Biogesic", "Paracetamol",
                 "500mg", "Tablet", "Analgesic",
-                new BigDecimal("3.50"), false));
+                new BigDecimal("3.50")));
 
         medicine.add(new Medicine(
                 "M002", "Amoxil", "Amoxicillin",
                 "500mg", "Capsule", "Antibiotic",
-                new BigDecimal("12.00"), true));
+                new BigDecimal("12.00")));
 
         medicine.add(new Medicine(
                 "M003", "Zyrtec", "Cetirizine",
                 "10mg", "Tablet", "Antihistamine",
-                new BigDecimal("8.50"), false));
+                new BigDecimal("8.50")));
 
         medicine.add(new Medicine(
                 "M004", "Glucophage", "Metformin",
                 "500mg", "Tablet", "Antidiabetic",
-                new BigDecimal("5.50"), true));
+                new BigDecimal("5.50")));
 
         medicine.add(new Medicine(
                 "M005", "Losec", "Omeprazole",
                 "20mg", "Capsule", "Antacid",
-                new BigDecimal("15.00"), true));
+                new BigDecimal("15.00")));
 
         medicine.add(new Medicine(
                 "M006", "Advil", "Ibuprofen",
                 "200mg", "Tablet", "Analgesic",
-                new BigDecimal("6.00"), false));
+                new BigDecimal("6.00")));
 
         medicine.add(new Medicine(
                 "M007", "Norvasc", "Amlodipine",
                 "5mg", "Tablet", "Antihypertensive",
-                new BigDecimal("9.00"), true));
+                new BigDecimal("9.00")));
 
         medicine.add(new Medicine(
                 "M008", "Poten-Cee", "Vitamin C",
                 "500mg", "Tablet", "Supplement",
-                new BigDecimal("2.50"), false));
+                new BigDecimal("2.50")));
 
         medicine.add(new Medicine(
                 "M009", "Cozaar", "Losartan",
                 "50mg", "Tablet", "Antihypertensive",
-                new BigDecimal("10.50"), true));
+                new BigDecimal("10.50")));
 
         medicine.add(new Medicine(
                 "M010", "Ponstan", "Mefenamic Acid",
                 "500mg", "Capsule", "Analgesic",
-                new BigDecimal("4.50"), false));
+                new BigDecimal("4.50")));
 
         medicine.add(new Medicine(
                 "M011", "Neozep Forte", "Phenylephrine + Chlorphenamine + Paracetamol",
                 "10mg/2mg/500mg", "Tablet", "Decongestant",
-                new BigDecimal("6.50"), false));
+                new BigDecimal("6.50")));
 
         medicine.add(new Medicine(
                 "M012", "Solmux", "Carbocisteine",
                 "500mg", "Capsule", "Mucolytic",
-                new BigDecimal("11.00"), false));
+                new BigDecimal("11.00")));
 
         medicine.add(new Medicine(
                 "M013", "Diatabs", "Loperamide",
                 "2mg", "Capsule", "Antidiarrheal",
-                new BigDecimal("8.00"), false));
+                new BigDecimal("8.00")));
 
         medicine.add(new Medicine(
                 "M014", "Kremil-S", "Aluminum Hydroxide + Magnesium Hydroxide + Simeticone",
                 "178mg/233mg/30mg", "Tablet", "Antacid",
-                new BigDecimal("7.50"), false));
+                new BigDecimal("7.50")));
 
         medicine.add(new Medicine(
                 "M015", "Alaxan FR", "Ibuprofen + Paracetamol",
                 "200mg/325mg", "Capsule", "Analgesic",
-                new BigDecimal("8.25"), false));
+                new BigDecimal("8.25")));
 
         medicine.add(new Medicine(
                 "M016", "Lipitor", "Atorvastatin",
                 "20mg", "Tablet", "Antilipidemic",
-                new BigDecimal("18.50"), true));
+                new BigDecimal("18.50")));
 
         medicine.add(new Medicine(
                 "M017", "Ventolin", "Salbutamol",
                 "100mcg", "Inhaler", "Bronchodilator",
-                new BigDecimal("320.00"), true));
+                new BigDecimal("320.00")));
 
         medicine.add(new Medicine(
                 "M018", "Augmentin", "Amoxicillin + Clavulanic Acid",
                 "625mg", "Tablet", "Antibiotic",
-                new BigDecimal("45.00"), true));
+                new BigDecimal("45.00")));
 
         medicine.add(new Medicine(
                 "M019", "Tempra", "Paracetamol",
                 "250mg/5mL", "Syrup", "Analgesic",
-                new BigDecimal("145.00"), false));
+                new BigDecimal("145.00")));
 
         medicine.add(new Medicine(
                 "M020", "Enervon", "Multivitamins + Vitamin C",
                 "500mg", "Tablet", "Supplement",
-                new BigDecimal("7.00"), false));
+                new BigDecimal("7.00")));
 
         medicine.add(new Medicine(
                 "M021", "Claritin", "Loratadine",
                 "10mg", "Tablet", "Antihistamine",
-                new BigDecimal("22.00"), false));
+                new BigDecimal("22.00")));
 
         medicine.add(new Medicine(
                 "M022", "Zithromax", "Azithromycin",
                 "500mg", "Tablet", "Antibiotic",
-                new BigDecimal("85.00"), true));
+                new BigDecimal("85.00")));
 
         medicine.add(new Medicine(
                 "M023", "Plavix", "Clopidogrel",
                 "75mg", "Tablet", "Antiplatelet",
-                new BigDecimal("28.00"), true));
+                new BigDecimal("28.00")));
 
         medicine.add(new Medicine(
                 "M024", "Ceelin", "Ascorbic Acid",
                 "100mg/5mL", "Syrup", "Supplement",
-                new BigDecimal("135.00"), false));
+                new BigDecimal("135.00")));
 
         medicine.add(new Medicine(
                 "M025", "Buscopan", "Hyoscine-N-butylbromide",
                 "10mg", "Tablet", "Antispasmodic",
-                new BigDecimal("24.50"), false));
+                new BigDecimal("24.50")));
 
         return medicine;
     }
