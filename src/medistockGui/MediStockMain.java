@@ -802,7 +802,7 @@ public class MediStockMain extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         dispose();
-        LoginFrame loginFrame = new LoginFrame();
+        Login loginFrame = new Login();
         loginFrame.setLocationRelativeTo(null);
         loginFrame.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed

@@ -202,6 +202,7 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(255, 255, 255));
         setMinimumSize(new java.awt.Dimension(900, 500));
 
         sidebarPanel.setBackground(new java.awt.Color(23, 53, 109));
@@ -400,6 +401,8 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
 
         pnlWorkspace.setBackground(new java.awt.Color(244, 247, 251));
         pnlWorkspace.setAutoscrolls(true);
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
 
         pnlMedCatalog.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -652,7 +655,7 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
 
         customerNameTxFd.setText("Walk-in-Customer");
 
-        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "No Discount", "PWD(20%)", "Senior Citizen(20%)" }));
+        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PWD(20%)", "Senior Citizen(20%)", " " }));
 
         prescriptioRequired.setText("Rx");
         prescriptioRequired.addActionListener(new java.awt.event.ActionListener() {
@@ -887,7 +890,7 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         dispose();
-        LoginFrame loginFrame = new LoginFrame();
+        Login loginFrame = new Login();
         loginFrame.setLocationRelativeTo(null);
         loginFrame.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed

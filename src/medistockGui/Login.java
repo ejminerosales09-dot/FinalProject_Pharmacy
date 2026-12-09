@@ -2,20 +2,20 @@ package medistockGui;
 
 import medistockFile.AccountFileRepository;
 import medistockModel.Account;
-
 import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Font;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.Arrays;
 import java.util.Base64;
-import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-
 
 public class Login extends javax.swing.JFrame {
     static final int PASSWORD_HASH_BYTES = 32;
@@ -23,63 +23,131 @@ public class Login extends javax.swing.JFrame {
 
     public Login() {
         initComponents();
-        applyTheme();
+        try {
+            AccountFileRepository.initFile();
+        } catch (IOException exception) {
+            showError("Could not open data/accounts.txt.");
+        }
+        createAccountButton.setVisible(false);
+        setupPasswordToggle();
+        setupPlaceholders();
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(signInButton);
-        javax.swing.SwingUtilities.invokeLater(() -> usernameField.requestFocusInWindow());
+        SwingUtilities.invokeLater(() -> signInButton.requestFocusInWindow());
     }
 
-    private void signInButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        errorLabel.setText(" ");
+    private void setupPasswordToggle() {
+        showPasword.setContentAreaFilled(false);
+        showPasword.setFocusPainted(false);
+        showPasword.addActionListener(e -> {
+            boolean show = showPasword.isSelected();
+            if (!new String(passwordField.getPassword()).equals("Password")) {
+                passwordField.setEchoChar(show ? (char) 0 : '•');
+            }
+            String icon = show ? "/mediResources/eye.png" : "/mediResources/eye-closed.png";
+            showPasword.setIcon(new ImageIcon(getClass().getResource(icon)));
+        });
+    }
+
+    private void setupPlaceholders() {
+        usernameField.setText("Username");
+        usernameField.setForeground(Color.GRAY);
+
+        passwordField.setText("Password");
+        passwordField.setForeground(Color.GRAY);
+        passwordField.setEchoChar((char) 0);
+
+        usernameField.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                if (usernameField.getText().equals("Username")) {
+                    usernameField.setText("");
+                    usernameField.setForeground(Color.BLACK);
+                }
+            }
+            public void focusLost(FocusEvent e) {
+                if (usernameField.getText().trim().isEmpty()) {
+                    usernameField.setText("Username");
+                    usernameField.setForeground(Color.GRAY);
+                }
+            }
+        });
+
+        passwordField.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                if (new String(passwordField.getPassword()).equals("Password")) {
+                    passwordField.setText("");
+                    passwordField.setForeground(Color.BLACK);
+                    passwordField.setEchoChar(showPasword.isSelected() ? (char) 0 : '•');
+                }
+            }
+            public void focusLost(FocusEvent e) {
+                if (passwordField.getPassword().length == 0) {
+                    passwordField.setEchoChar((char) 0);
+                    passwordField.setText("Password");
+                    passwordField.setForeground(Color.GRAY);
+                }
+            }
+        });
+    }
+
+    private void doSignIn() {
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();
         try {
-            if (username.isEmpty() || password.length == 0) {
-                showError("Enter your username and password.");
+            if (username.isEmpty() || username.equals("Username")) {
+                showError("Please enter a username.");
+                return;
+            } else if (password.length == 0 || Arrays.equals(password, "Password".toCharArray())) {
+                showError("Please enter a password.");
                 return;
             }
-            Account account = authenticate(username, password);
+            Account account = new AccountFileRepository().findByUsername(username).orElse(null);
             if (account == null) {
-                showError("Incorrect username or password.");
+                showError("Invalid username or password.");
+                passwordField.setText("");
+                passwordField.requestFocusInWindow();
+                return;
+            } else if (!passwordMatches(account, password)) {
+                showError("Invalid username or password.");
                 passwordField.setText("");
                 passwordField.requestFocusInWindow();
                 return;
             }
-
+            if (account.getRole().equalsIgnoreCase("ADMIN")) {
+                new CreateAccountFrame(this).setVisible(true);
+                setVisible(false);
+                return;
+            }
             dispose();
             MediStockMain mainWindow = new MediStockMain(account.getDisplayName());
             mainWindow.setLocationRelativeTo(null);
             mainWindow.setVisible(true);
-        } catch (IOException | IllegalArgumentException | IllegalStateException
-                | NoSuchAlgorithmException | InvalidKeySpecException exception) {
+        } catch (IOException | IllegalArgumentException | NoSuchAlgorithmException
+                | InvalidKeySpecException exception) {
             showError("Could not read data/accounts.txt.");
-            passwordField.setText("");
-            passwordField.requestFocusInWindow();
         } finally {
             Arrays.fill(password, '\0');
         }
     }
 
-    private Account authenticate(String username, char[] password)
-            throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
-        Account account = new AccountFileRepository().findByUsername(username).orElse(null);
-        if (account == null) return null;
+    private boolean passwordMatches(Account account, char[] password)
+            throws NoSuchAlgorithmException, InvalidKeySpecException {
         byte[] salt = Base64.getDecoder().decode(account.getPasswordSalt());
-        byte[] expectedHash = Base64.getDecoder().decode(account.getPasswordHash());
-        byte[] enteredHash = hashPassword(password, salt);
+        byte[] expected = Base64.getDecoder().decode(account.getPasswordHash());
+        byte[] actual = hashPassword(password, salt);
         try {
-            return MessageDigest.isEqual(expectedHash, enteredHash) ? account : null;
+            return MessageDigest.isEqual(expected, actual);
         } finally {
             Arrays.fill(salt, (byte) 0);
-            Arrays.fill(expectedHash, (byte) 0);
-            Arrays.fill(enteredHash, (byte) 0);
+            Arrays.fill(expected, (byte) 0);
+            Arrays.fill(actual, (byte) 0);
         }
     }
 
     static byte[] hashPassword(char[] password, byte[] salt)
             throws NoSuchAlgorithmException, InvalidKeySpecException {
-        PBEKeySpec specification = new PBEKeySpec(password, salt, PASSWORD_HASH_ITERATIONS,
-                PASSWORD_HASH_BYTES * Byte.SIZE);
+        PBEKeySpec specification = new PBEKeySpec(password, salt,
+                PASSWORD_HASH_ITERATIONS, PASSWORD_HASH_BYTES * Byte.SIZE);
         try {
             return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
                     .generateSecret(specification).getEncoded();
@@ -89,64 +157,23 @@ public class Login extends javax.swing.JFrame {
     }
 
     private void showError(String message) {
-        errorLabel.setText(message);
-        javax.swing.JOptionPane.showMessageDialog(this, message,
-                "Sign in failed", javax.swing.JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, message, "Sign in failed", JOptionPane.ERROR_MESSAGE);
     }
 
- 
     public void prefillUsername(String username) {
         usernameField.setText(username);
+        usernameField.setForeground(Color.BLACK);
         passwordField.setText("");
-        errorLabel.setText(" ");
+        passwordField.setForeground(Color.BLACK);
+        passwordField.setEchoChar(showPasword.isSelected() ? (char) 0 : '•');
         passwordField.requestFocusInWindow();
     }
 
-    private void createAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        CreateAccountFrame createAccountFrame = new CreateAccountFrame(this);
-        createAccountFrame.setVisible(true);
+    private void openCreateAccount() {
+        new CreateAccountFrame(this).setVisible(true);
         setVisible(false);
     }
 
-
-    private void applyTheme() {
-        loginPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(227, 234, 242)),
-                BorderFactory.createEmptyBorder(34, 35, 34, 35)));
-
-        instructionLabel.setForeground(new Color(109, 124, 144));
-
-        usernameLabel.setForeground(new Color(24, 40, 61));
-        usernameField.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        usernameField.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(227, 234, 242)),
-                BorderFactory.createEmptyBorder(9, 10, 9, 10)));
-
-        passwordLabel.setForeground(new Color(24, 40, 61));
-        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        passwordField.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(227, 234, 242)),
-                BorderFactory.createEmptyBorder(9, 10, 9, 10)));
-
-        errorLabel.setForeground(new Color(196, 71, 82));
-        errorLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-
-        signInButton.setBackground(new Color(40, 118, 210));
-        signInButton.setForeground(Color.WHITE);
-        signInButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        signInButton.setFocusPainted(false);
-        signInButton.setBorderPainted(false);
-        signInButton.setOpaque(true);
-        signInButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
-        createAccountButton.setForeground(new Color(40, 118, 210));
-        createAccountButton.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        createAccountButton.setBorderPainted(false);
-        createAccountButton.setContentAreaFilled(false);
-        createAccountButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-    }
-
-   
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));
     }
@@ -166,8 +193,9 @@ public class Login extends javax.swing.JFrame {
         passwordLabel = new javax.swing.JLabel();
         signInButton = new javax.swing.JButton();
         createAccountButton = new javax.swing.JButton();
+        jPanel4 = new javax.swing.JPanel();
         passwordField = new javax.swing.JPasswordField();
-        jToggleButton1 = new javax.swing.JToggleButton();
+        showPasword = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("MediStock | Sign in");
@@ -214,30 +242,30 @@ public class Login extends javax.swing.JFrame {
             }
         });
 
-        passwordField.setText("jPasswordField1");
-
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addGap(18, 18, 18)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(signInButton, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(passwordLabel)
-                                    .addComponent(usernameField, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(usernameLabel)
-                                    .addComponent(welcomeLabel)
-                                    .addComponent(instructionLabel))))
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addGap(78, 78, 78)
-                            .addComponent(createAccountButton))))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(78, 78, 78)
+                        .addComponent(createAccountButton))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(33, 33, 33)
+                        .addComponent(signInButton, javax.swing.GroupLayout.PREFERRED_SIZE, 232, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(24, 24, 24)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(passwordLabel)
+                            .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(usernameField, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(usernameLabel)
+                            .addComponent(instructionLabel)))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(57, 57, 57)
+                        .addComponent(welcomeLabel)))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -253,43 +281,78 @@ public class Login extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(passwordLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(signInButton)
                 .addGap(18, 18, 18)
                 .addComponent(createAccountButton)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
-        jToggleButton1.setText("jToggleButton1");
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+
+        passwordField.setText("");
+        passwordField.setBorder(null);
+        passwordField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                passwordFieldActionPerformed(evt);
+            }
+        });
+
+        showPasword.setIcon(new javax.swing.ImageIcon(getClass().getResource("/mediResources/eye-closed.png"))); // NOI18N
+        showPasword.setBorder(null);
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(showPasword, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(passwordField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(showPasword, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jLabel1)
-                .addContainerGap(876, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(125, 125, 125)
-                .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(203, 203, 203))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addComponent(jLabel1))
+                    )
+                .addContainerGap(429, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(359, 359, 359)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(399, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(156, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jToggleButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(246, 246, 246))
+                .addContainerGap(30, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(123, 123, 123)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(105, Short.MAX_VALUE)))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -322,9 +385,21 @@ public class Login extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void createAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountButtonActionPerformed
+        openCreateAccount();
+    }//GEN-LAST:event_createAccountButtonActionPerformed
+
+    private void signInButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signInButtonActionPerformed
+        doSignIn();
+    }//GEN-LAST:event_signInButtonActionPerformed
+
     private void usernameFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameFieldActionPerformed
-     
+        passwordField.requestFocusInWindow();
     }//GEN-LAST:event_usernameFieldActionPerformed
+
+    private void passwordFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordFieldActionPerformed
+        signInButton.doClick();
+    }//GEN-LAST:event_passwordFieldActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton createAccountButton;
@@ -333,9 +408,10 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel passwordLabel;
+    private javax.swing.JToggleButton showPasword;
     private javax.swing.JButton signInButton;
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;

@@ -7,6 +7,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
@@ -16,7 +18,7 @@ import java.util.Base64;
 import javax.swing.BorderFactory;
 
 public class CreateAccountFrame extends javax.swing.JFrame {
-    private final LoginFrame loginFrame;
+    private final Login loginFrame;
     private final SecureRandom secureRandom = new SecureRandom();
 
 
@@ -24,10 +26,11 @@ public class CreateAccountFrame extends javax.swing.JFrame {
         this(null);
     }
 
-    public CreateAccountFrame(LoginFrame loginFrame) {
+    public CreateAccountFrame(Login loginFrame) {
         this.loginFrame = loginFrame;
         initComponents();
-        applyTheme();
+        setupPlaceholders();
+ 
         setMinimumSize(new Dimension(820, 540));
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(createButton);
@@ -35,7 +38,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
 
     private void returnToLogin() {
         if (loginFrame == null) {
-            new LoginFrame().setVisible(true);
+            new Login().setVisible(true);
         } else {
             loginFrame.setVisible(true);
             loginFrame.toFront();
@@ -43,52 +46,60 @@ public class CreateAccountFrame extends javax.swing.JFrame {
         dispose();
     }
 
-    private void applyTheme() {
-        formPanel.setBorder(BorderFactory.createEmptyBorder(42, 50, 42, 50));
+    private void setupPlaceholders() {
+        usernameField.setText("Username");
+        usernameField.setForeground(Color.GRAY);
+        usernameField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent event) {
+                if (usernameField.getText().equals("Username")) {
+                    usernameField.setText("");
+                    usernameField.setForeground(Color.BLACK);
+                }
+            }
 
-        formTitleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
-        formTitleLabel.setForeground(new Color(24, 40, 61));
-        jLabel1.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-        jLabel1.setForeground(new Color(109, 124, 144));
-        jLabel1.setBorder(BorderFactory.createEmptyBorder(4, 0, 18, 0));
-
-        javax.swing.JLabel[] labels = {usernameLabel, passwordLabel, confirmPasswordLabel};
-        for (javax.swing.JLabel label : labels) {
-            label.setFont(new Font("Segoe UI", Font.BOLD, 11));
-            label.setForeground(new Color(24, 40, 61));
-            label.setBorder(BorderFactory.createEmptyBorder(10, 0, 3, 0));
-        }
-
-        javax.swing.JTextField[] fields = {usernameField, passwordField, confirmPasswordField};
-        for (javax.swing.JTextField field : fields) {
-            field.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-            field.setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(new Color(227, 234, 242)),
-                    BorderFactory.createEmptyBorder(8, 10, 8, 10)));
-        }
-
-        statusLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        statusLabel.setForeground(new Color(196, 71, 82));
-        statusLabel.setBorder(BorderFactory.createEmptyBorder(4, 0, 4, 0));
-
-        createButton.setBackground(new Color(40, 118, 210));
-        createButton.setForeground(Color.WHITE);
-        createButton.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        createButton.setFocusPainted(false);
-        createButton.setBorderPainted(false);
-        createButton.setOpaque(true);
-        createButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        createButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
-
-        jButton1.setText("Sign in");
-        jButton1.setForeground(new Color(40, 118, 210));
-        jButton1.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        jButton1.setBorderPainted(false);
-        jButton1.setContentAreaFilled(false);
-        jButton1.setFocusPainted(false);
-        jButton1.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            @Override
+            public void focusLost(FocusEvent event) {
+                if (usernameField.getText().trim().isEmpty()) {
+                    usernameField.setText("Username");
+                    usernameField.setForeground(Color.GRAY);
+                }
+            }
+        });
+        setupPasswordPlaceholder(passwordField);
+        setupPasswordPlaceholder(confirmPasswordField);
     }
 
+    private void setupPasswordPlaceholder(javax.swing.JPasswordField field) {
+        field.setText("Password");
+        field.setForeground(Color.GRAY);
+        field.setEchoChar((char) 0);
+        field.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent event) {
+                if (isPasswordPlaceholder(field)) {
+                    field.setText("");
+                    field.setForeground(Color.BLACK);
+                    field.setEchoChar('\u2022');
+                }
+            }
+
+            @Override
+            public void focusLost(FocusEvent event) {
+                if (field.getPassword().length == 0) {
+                    field.setEchoChar((char) 0);
+                    field.setText("Password");
+                    field.setForeground(Color.GRAY);
+                }
+            }
+        });
+    }
+
+    private boolean isPasswordPlaceholder(javax.swing.JPasswordField field) {
+        return Arrays.equals(field.getPassword(), "Password".toCharArray());
+    }
+
+   
 
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> new CreateAccountFrame().setVisible(true));
@@ -259,26 +270,35 @@ public class CreateAccountFrame extends javax.swing.JFrame {
         String username = usernameField.getText().trim();
         char[] password = passwordField.getPassword();
         char[] confirmedPassword = confirmPasswordField.getPassword();
-        byte[] salt = null;
-        byte[] passwordHash = null;
         try {
-            String validationMessage = validateAccount(username, password, confirmedPassword);
-            if (validationMessage != null) {
-                showError(validationMessage);
+            if (username.isEmpty() || username.equals("Username")) {
+                showError("Please enter a username.");
+                return;
+            } else if (username.length() < 3 || username.length() > 12) {
+                showError("Please enter a username with 3 to 12 characters.");
+                return;
+            } else if (!username.matches("[A-Za-z0-9_.-]+")) {
+                showError("Username must not contain spaces or special characters.");
+                return;
+            } else if (password.length == 0 || Arrays.equals(password, "Password".toCharArray())) {
+                showError("Please enter a password.");
+                return;
+            } else if (password.length < 8 || password.length > 12) {
+                showError("Please enter a password with 8 to 12 characters.");
+                return;
+            } else if (confirmedPassword.length == 0
+                    || Arrays.equals(confirmedPassword, "Password".toCharArray())) {
+                showError("Please confirm the password.");
+                return;
+            } else if (!Arrays.equals(password, confirmedPassword)) {
+                showError("Passwords do not match.");
                 return;
             }
 
-            salt = new byte[16];
-            secureRandom.nextBytes(salt);
-            passwordHash = LoginFrame.hashPassword(password, salt);
-            Account account = new Account(username, username,
-                    Base64.getEncoder().encodeToString(salt),
-                    Base64.getEncoder().encodeToString(passwordHash));
-            if (!new AccountFileRepository().saveIfUsernameAvailable(account)) {
+            if (!saveAccount(username, password)) {
                 showError("That username is already in use.");
                 return;
             }
-
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Account created. You can now sign in with " + username + ".",
                     "MediStock", javax.swing.JOptionPane.INFORMATION_MESSAGE);
@@ -290,25 +310,27 @@ public class CreateAccountFrame extends javax.swing.JFrame {
         } finally {
             Arrays.fill(password, '\0');
             Arrays.fill(confirmedPassword, '\0');
-            if (salt != null) Arrays.fill(salt, (byte) 0);
-            if (passwordHash != null) Arrays.fill(passwordHash, (byte) 0);
         }
     }//GEN-LAST:event_createButtonActionPerformed
 
-    private String validateAccount(String username, char[] password, char[] confirmedPassword) {
-        if (username.isEmpty() || password.length == 0 || confirmedPassword.length == 0) {
-            return "Complete every field.";
+    private boolean saveAccount(String username, char[] password)
+            throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
+        byte[] salt = new byte[16];
+        byte[] passwordHash = null;
+        secureRandom.nextBytes(salt);
+        try {
+            passwordHash = Login.hashPassword(password, salt);
+            Account account = new Account(username, username,
+                    Base64.getEncoder().encodeToString(salt),
+                    Base64.getEncoder().encodeToString(passwordHash));
+            return new AccountFileRepository().saveIfUsernameAvailable(account);
+        } finally {
+            Arrays.fill(salt, (byte) 0);
+            if (passwordHash != null) Arrays.fill(passwordHash, (byte) 0);
         }
-        if (!username.matches("[A-Za-z0-9_.-]{3,30}")) {
-            return "Username needs 3 to 30 letters, numbers, dots, dashes, or underscores.";
-        }
-        if (password.length < 8) return "Password must have at least 8 characters.";
-        if (!Arrays.equals(password, confirmedPassword)) return "Passwords do not match.";
-        return null;
     }
 
     private void showError(String message) {
-        statusLabel.setText(message);
         javax.swing.JOptionPane.showMessageDialog(this, message,
                 "Unable to create account", javax.swing.JOptionPane.ERROR_MESSAGE);
     }
