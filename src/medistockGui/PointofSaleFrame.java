@@ -1,6 +1,4 @@
-
 package medistockGui;
-
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
@@ -38,46 +36,43 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 public class PointofSaleFrame extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = 
-            java.util.logging.Logger.getLogger(PointofSaleFrame.class.getName());
 
-  
+    private static final java.util.logging.Logger logger
+            = java.util.logging.Logger.getLogger(PointofSaleFrame.class.getName());
+
     public PointofSaleFrame() {
         initComponents();
         productlistGrid.setLayout(new java.awt.GridLayout(0, 3, 8, 10));
-        
-         jScrollPane3.setViewportView(productlistGrid);
-         jScrollPane3.setHorizontalScrollBarPolicy(
-                 javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
-);
-            
-         jScrollPane3.setVerticalScrollBarPolicy(
-         javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
-);
 
-        
-        
+        jScrollPane3.setViewportView(productlistGrid);
+        jScrollPane3.setHorizontalScrollBarPolicy(
+                javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        );
+
+        jScrollPane3.setVerticalScrollBarPolicy(
+                javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+        );
+
         loadMedicineCards();
         setupCart();
-cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
-    @Override
-    public void insertUpdate(DocumentEvent e) {
-        updatePaymentSummary();
-    }
+        cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updatePaymentSummary();
+            }
 
-    @Override
-    public void removeUpdate(DocumentEvent e) {
-        updatePaymentSummary();
-    }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updatePaymentSummary();
+            }
 
-    @Override
-    public void changedUpdate(DocumentEvent e) {
-        updatePaymentSummary();
-    }
-});
- cbDiscountType.addActionListener(e -> refreshSummary());
- 
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updatePaymentSummary();
+            }
+        });
+        cbDiscountType.addActionListener(e -> refreshSummary());
+
         if (java.beans.Beans.isDesignTime()) {
             return;
         }
@@ -89,16 +84,14 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
     }
 
     private void installNavigationIcons() {
-       btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
-       btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
-       btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
-       
-       btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
+        btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
+        btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
+        btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
+
+        btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
-                                               
     //Opens the workspace for the signed-in user
-    
     public PointofSaleFrame(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -106,7 +99,7 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
         }
     }
 
-  
+
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -910,23 +903,21 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
     }//GEN-LAST:event_btnSaleReceiptActionPerformed
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-        
+
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void discountIdNoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_discountIdNoActionPerformed
-        
+
     }//GEN-LAST:event_discountIdNoActionPerformed
 
     private void prescriptioRequiredActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_prescriptioRequiredActionPerformed
-        
+
     }//GEN-LAST:event_prescriptioRequiredActionPerformed
 
-    
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new PointofSaleFrame().setVisible(true));
     }
 
-    
     private JLabel emptyCartLabel;
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1000,34 +991,34 @@ cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
 
     private void loadMedicineCards() {
         productlistGrid.removeAll();
-        
-        
+
         List<Medicine> medicines = MedicineData.getDefaultMedicines();
-        for(Medicine m : medicines){
-           medicineCard card = new medicineCard(m);
-           card.setSelectionListner(this::addToCart);
-           productlistGrid.add(card);
+        for (Medicine m : medicines) {
+            medicineCard card = new medicineCard(m);
+            card.setSelectionListner(this::addToCart);
+            productlistGrid.add(card);
         }
-      productlistGrid.revalidate();
-      productlistGrid.repaint();
+        productlistGrid.revalidate();
+        productlistGrid.repaint();
     }
-    
+
 //All qty and total     
-private final PosCart cart = new PosCart();
-        
-private final Map<CartItem, CartItemPanel> cartRows = new LinkedHashMap<>();
+    private final PosCart cart = new PosCart();
 
-private static final int CART_ROW_GAP = 6;
+    private final Map<CartItem, CartItemPanel> cartRows = new LinkedHashMap<>();
 
- private static final java.util.Set<String> BLOCKED_RX_STATUSES = java.util.Set.of(
+    private static final int CART_ROW_GAP = 6;
+
+    private static final java.util.Set<String> BLOCKED_RX_STATUSES = java.util.Set.of(
             "EXPIRED", "CANCELLED", "CANCELED", "COMPLETED", "FULFILLED", "VOIDED");
- 
-private static final class CartListPanel extends JPanel implements Scrollable{
-    
-    CartListPanel(){
-        super(new BorderLayout());
-    }
-    //Pin @Override
+
+    private static final class CartListPanel extends JPanel implements Scrollable {
+
+        CartListPanel() {
+            super(new BorderLayout());
+        }
+        //Pin @Override
+
         public java.awt.Dimension getPreferredScrollableViewportSize() {
             return getPreferredSize();
         }
@@ -1054,9 +1045,8 @@ private static final class CartListPanel extends JPanel implements Scrollable{
         }
     }
 
-    
     private void setupCart() {
-       
+
         cartItem.removeAll();
         cartItem.setPreferredSize(null);
         cartItem.setLayout(new BoxLayout(cartItem, BoxLayout.Y_AXIS));
@@ -1081,7 +1071,7 @@ private static final class CartListPanel extends JPanel implements Scrollable{
     }
 
     // Events coming from the UI
-  //if medcard is clicked
+    //if medcard is clicked
     private void addToCart(Medicine medicine) {
         boolean isNewLine = cart.findByMedicineId(medicine.getMedicineId()) == null;
         CartItem line = cart.addMedicine(medicine);
@@ -1095,7 +1085,7 @@ private static final class CartListPanel extends JPanel implements Scrollable{
         return new CartItemPanel(line, new CartItemPanel.Listener() {
             @Override
             public void onQuantityChanged(CartItemPanel panel, CartItem item, int newQuantity) {
-            
+
                 if (cart.setQuantity(item, newQuantity) > 0) {
                     panel.refresh();
                     refreshSummary();
@@ -1144,7 +1134,6 @@ private static final class CartListPanel extends JPanel implements Scrollable{
         refreshSummary();
     }
 
-    
     //Discount and change
     private BigDecimal getDiscountAmount() {
         String type = String.valueOf(cbDiscountType.getSelectedItem());
@@ -1201,8 +1190,6 @@ private static final class CartListPanel extends JPanel implements Scrollable{
     }
 
     // Checkout
-
-   
     private void completeSale() {
         if (cart.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -1216,7 +1203,6 @@ private static final class CartListPanel extends JPanel implements Scrollable{
         proceedToCheckout();
     }
 
-   
     //Asking prescriptionID
     private boolean verifyPrescriptions() {
         List<CartItem> pending = cart.getUnverifiedPrescriptionItems();
@@ -1312,7 +1298,7 @@ private static final class CartListPanel extends JPanel implements Scrollable{
         String prescribed = rx.getMedicineName() == null ? "" : rx.getMedicineName().trim().toLowerCase(Locale.ROOT);
         boolean sameMedicine = !prescribed.isEmpty()
                 && (prescribed.contains(medicine.getBrandName().toLowerCase(Locale.ROOT))
-                    || prescribed.contains(medicine.getGenericName().toLowerCase(Locale.ROOT)));
+                || prescribed.contains(medicine.getGenericName().toLowerCase(Locale.ROOT)));
         if (!sameMedicine) {
             return "Prescription " + rx.getPrescriptionId() + " is for \"" + rx.getMedicineName()
                     + "\", not " + medicine.getDisplayName() + ".";
@@ -1326,7 +1312,6 @@ private static final class CartListPanel extends JPanel implements Scrollable{
     }
 
     //Cart is non-empty and every Rx line is verified. Opens the receipt screen.
-  
     private void proceedToCheckout() {
         BigDecimal discount = getDiscountAmount();
         if (discount.signum() > 0 && discountIdNo.getText().trim().isEmpty()) {
@@ -1352,7 +1337,33 @@ private static final class CartListPanel extends JPanel implements Scrollable{
                     "Insufficient payment", JOptionPane.ERROR_MESSAGE);
             return;
         }
+// Get customer name
+        String customer = customerNameTxFd.getText().trim();
 
+        if (customer.isEmpty()) {
+            customer = "Walk-in Customer";
+        }
+
+// Get payment method
+        String payment
+                = String.valueOf(cbPaymentMethod.getSelectedItem());
+
+// Generate receipt number
+        String receiptNo
+                = "R-" + System.currentTimeMillis();
+
+// Create transaction
+        SalesTransaction transaction
+                = new SalesTransaction(
+                        receiptNo,
+                        customer,
+                        payment,
+                        total.doubleValue()
+                );
+
+// Save transaction
+        TransactionStorage.addTransaction(transaction);
+        
         printReceipt receipt = new printReceipt();
         receipt.setSaleData(cart, customerNameTxFd.getText().trim(),
                 String.valueOf(cbPaymentMethod.getSelectedItem()),
