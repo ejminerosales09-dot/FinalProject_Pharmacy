@@ -42,6 +42,22 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
     public PointofSaleFrame() {
         initComponents();
+        populateCategoryComboBox();
+        searchBarPos.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) { loadMedicineCards(); }
+            @Override
+            public void removeUpdate(DocumentEvent event) { loadMedicineCards(); }
+            @Override
+            public void changedUpdate(DocumentEvent event) { loadMedicineCards(); }
+        });
+        
+        //logic for username and role in topbar
+        medistockModel.Account acc = MediStockMain.getSignedInAccount();
+        if (acc != null) userName.setText(acc.getDisplayName());
+        if (acc != null && ("ADMIN".equalsIgnoreCase(acc.getRole()) || "Administrator".equalsIgnoreCase(acc.getRole()))) userRole.setText("Administrator");
+        else if (acc != null && ("PHARMACIST".equalsIgnoreCase(acc.getRole()) || "Pharmacist".equalsIgnoreCase(acc.getRole()) || "pharmacy".equalsIgnoreCase(acc.getUsername()))) userRole.setText("Pharmacist");
+        else userRole.setText("Staff");
         productlistGrid.setLayout(new java.awt.GridLayout(0, 3, 8, 10));
 
         jScrollPane3.setViewportView(productlistGrid);
@@ -116,8 +132,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         contentPanel = new javax.swing.JPanel();
         topbarPanel = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        userName = new javax.swing.JLabel();
+        userRole = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -127,8 +143,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         pnlMedCatalog = new javax.swing.JPanel();
         topBarCatalog = new javax.swing.JPanel();
-        jTextField1 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        searchBarPos = new javax.swing.JTextField();
+        categoryComboBox = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         jPanel5 = new javax.swing.JPanel();
@@ -306,9 +322,9 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel6.setText("Pharmacy Admin");
+        userName.setText("Pharmacy Admin");
 
-        jLabel7.setText("Administrator");
+        userRole.setText("Administrator");
 
         jButton1.setBackground(new java.awt.Color(252, 5, 5));
         jButton1.setText("Sign Out");
@@ -325,8 +341,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(50, 50, 50)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7))
+                    .addComponent(userName)
+                    .addComponent(userRole))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
                 .addComponent(jButton1)
                 .addGap(25, 25, 25))
@@ -334,9 +350,9 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
                 .addGap(1, 1, 1)
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userRole, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
@@ -395,18 +411,16 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         pnlWorkspace.setBackground(new java.awt.Color(244, 247, 251));
         pnlWorkspace.setAutoscrolls(true);
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBackground(new java.awt.Color(244, 247, 251));
 
         pnlMedCatalog.setBackground(new java.awt.Color(255, 255, 255));
 
         topBarCatalog.setPreferredSize(new java.awt.Dimension(528, 196));
 
-        jTextField1.setText("jTextField1");
-
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Analgesic", "Antibiotic", "Antidiabetic", "Antihistamine", "Cardiovascular", "Gastrointestinal", "Vitamin" }));
-        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+        categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Analgesic", "Antibiotic", "Antidiabetic", "Antihistamine", "Cardiovascular", "Gastrointestinal", "Vitamin" }));
+        categoryComboBox.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBox1ActionPerformed(evt);
+                categoryComboBoxActionPerformed(evt);
             }
         });
 
@@ -416,9 +430,9 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             topBarCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topBarCatalogLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(searchBarPos, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(categoryComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(134, Short.MAX_VALUE))
         );
         topBarCatalogLayout.setVerticalGroup(
@@ -426,8 +440,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             .addGroup(topBarCatalogLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(topBarCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField1)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(searchBarPos)
+                    .addComponent(categoryComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10, 10, 10))
         );
 
@@ -520,7 +534,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                 .addGap(5, 5, 5)
                 .addComponent(topBarCatalog, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -905,9 +919,9 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         receipt.setVisible(true);
     }//GEN-LAST:event_btnSaleReceiptActionPerformed
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
-
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    private void categoryComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_categoryComboBoxActionPerformed
+        if (productlistGrid != null && searchBarPos != null) loadMedicineCards();
+    }//GEN-LAST:event_categoryComboBoxActionPerformed
 
     private void discountIdNoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_discountIdNoActionPerformed
 
@@ -933,6 +947,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JPanel cartItem;
     private javax.swing.JPanel cartPnl;
     private javax.swing.JTextField cashRecievedTxt;
+    private javax.swing.JComboBox<String> categoryComboBox;
     private javax.swing.JComboBox<String> cbDiscountType;
     private javax.swing.JComboBox<String> cbPaymentMethod;
     private javax.swing.JLabel changeValue;
@@ -943,7 +958,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JLabel discountLbl;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -954,8 +968,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
@@ -973,7 +985,6 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel lblTotalDue;
     private javax.swing.JLabel lblTotalItem;
     private javax.swing.JLabel lblWorkspace;
@@ -982,6 +993,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JTextField prescriptioRequired;
     private javax.swing.JPanel productlistGrid;
     private javax.swing.JScrollPane scrollCartItem;
+    private javax.swing.JTextField searchBarPos;
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JLabel subtotalPOS;
     private javax.swing.JLabel subtotalPOS2;
@@ -990,19 +1002,47 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JPanel topBarCatalog;
     private javax.swing.JPanel topbarPanel;
     private javax.swing.JLabel totalDueValue;
+    private javax.swing.JLabel userName;
+    private javax.swing.JLabel userRole;
     // End of variables declaration//GEN-END:variables
 
     private void loadMedicineCards() {
         productlistGrid.removeAll();
 
+        String query = searchBarPos.getText().trim().toLowerCase(Locale.ROOT);
+        Object selectedCategory = categoryComboBox.getSelectedItem();
+        String category = selectedCategory == null ? "All categories" : selectedCategory.toString();
         List<Medicine> medicines = MedicineData.getDefaultMedicines();
         for (Medicine m : medicines) {
+            boolean matchesSearch = query.isEmpty()
+                    || m.getBrandName().toLowerCase(Locale.ROOT).contains(query)
+                    || m.getGenericName().toLowerCase(Locale.ROOT).contains(query)
+                    || m.getSku().toLowerCase(Locale.ROOT).contains(query);
+            boolean matchesCategory = category.equalsIgnoreCase("All categories")
+                    || m.getCategory().equalsIgnoreCase(category);
+            if (!matchesSearch || !matchesCategory) continue;
             medicineCard card = new medicineCard(m);
             card.setSelectionListner(this::addToCart);
             productlistGrid.add(card);
         }
         productlistGrid.revalidate();
         productlistGrid.repaint();
+    }
+
+    
+    
+ //Load the category into the categorybox   
+    private void populateCategoryComboBox() {
+        java.util.LinkedHashSet<String> categories = new java.util.LinkedHashSet<>();
+        categories.add("All categories");
+        for (Medicine medicine : MedicineData.getDefaultMedicines()) {
+            if (medicine.getCategory() != null && !medicine.getCategory().isBlank()) {
+                categories.add(medicine.getCategory().trim());
+            }
+        }
+        categoryComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(
+                categories.toArray(new String[0])));
+        categoryComboBox.setSelectedIndex(0);
     }
 
 //All qty and total     

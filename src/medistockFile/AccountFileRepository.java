@@ -31,7 +31,7 @@ public final class AccountFileRepository {
                 Files.createFile(ACCOUNT_FILE);
             }
             seedAccountIfMissing(ADMIN_USERNAME, "MediStock Admin", ADMIN_PASSWORD, "ADMIN");
-            seedAccountIfMissing(PHARMACY_USERNAME, "Pharmacy", PHARMACY_PASSWORD, "STAFF");
+            seedAccountIfMissing(PHARMACY_USERNAME, "Pharmacy", PHARMACY_PASSWORD, "PHARMACIST");
         }
     }
 

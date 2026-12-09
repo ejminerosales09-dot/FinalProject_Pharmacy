@@ -16,6 +16,12 @@ public class Prescription extends javax.swing.JFrame {
   
     public Prescription() {
         initComponents();
+         //logic for username and role in topbar
+        medistockModel.Account acc = MediStockMain.getSignedInAccount();
+        if (acc != null) userName.setText(acc.getDisplayName());
+        if (acc != null && ("ADMIN".equalsIgnoreCase(acc.getRole()) || "Administrator".equalsIgnoreCase(acc.getRole()))) userRole.setText("Administrator");
+        else if (acc != null && ("PHARMACIST".equalsIgnoreCase(acc.getRole()) || "Pharmacist".equalsIgnoreCase(acc.getRole()) || "pharmacy".equalsIgnoreCase(acc.getUsername()))) userRole.setText("Pharmacist");
+        else userRole.setText("Staff");
 
         
         if (java.beans.Beans.isDesignTime()) {
@@ -57,8 +63,8 @@ public class Prescription extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         topbarPanel = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        userName = new javax.swing.JLabel();
+        userRole = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -98,9 +104,9 @@ public class Prescription extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel6.setText("Pharmacy Admin");
+        userName.setText("Pharmacy Admin");
 
-        jLabel7.setText("Administrator");
+        userRole.setText("Administrator");
 
         jButton1.setBackground(new java.awt.Color(252, 5, 5));
         jButton1.setText("Sign Out");
@@ -117,8 +123,8 @@ public class Prescription extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(50, 50, 50)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7))
+                    .addComponent(userName)
+                    .addComponent(userRole))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
                 .addComponent(jButton1)
                 .addGap(25, 25, 25))
@@ -126,9 +132,9 @@ public class Prescription extends javax.swing.JFrame {
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
                 .addGap(1, 1, 1)
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userRole, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
@@ -141,7 +147,7 @@ public class Prescription extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(109, 124, 144));
         jLabel2.setText("Pharmacy Operation /");
 
-        jLabel5.setText("Point of Sale");
+        jLabel5.setText("Prescription");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -171,7 +177,7 @@ public class Prescription extends javax.swing.JFrame {
             .addGroup(topbarPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 213, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 216, Short.MAX_VALUE)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         topbarPanelLayout.setVerticalGroup(
@@ -450,8 +456,6 @@ public class Prescription extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -465,6 +469,8 @@ public class Prescription extends javax.swing.JFrame {
     private javax.swing.JPanel pnlDashboard;
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
+    private javax.swing.JLabel userName;
+    private javax.swing.JLabel userRole;
     // End of variables declaration//GEN-END:variables
     
 }

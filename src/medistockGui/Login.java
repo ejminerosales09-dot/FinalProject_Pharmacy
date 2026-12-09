@@ -113,13 +113,14 @@ public class Login extends javax.swing.JFrame {
                 passwordField.requestFocusInWindow();
                 return;
             }
-            if (account.getRole().equalsIgnoreCase("ADMIN")) {
+            if (account.getRole().equalsIgnoreCase("ADMIN")
+                    || account.getRole().equalsIgnoreCase("Administrator")) {
                 new CreateAccountFrame(this).setVisible(true);
                 setVisible(false);
                 return;
             }
             dispose();
-            MediStockMain mainWindow = new MediStockMain(account.getDisplayName());
+            MediStockMain mainWindow = new MediStockMain(account);
             mainWindow.setLocationRelativeTo(null);
             mainWindow.setVisible(true);
         } catch (IOException | IllegalArgumentException | NoSuchAlgorithmException

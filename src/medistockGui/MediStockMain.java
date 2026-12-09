@@ -7,11 +7,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
+import medistockModel.Account;
 
 
 public class MediStockMain extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MediStockMain.class.getName());
+    private Account account;
+    private static Account signedInAccount;
 
   
     public MediStockMain() {
@@ -26,6 +29,35 @@ public class MediStockMain extends javax.swing.JFrame {
         setSize(800, 600);
         setLocationRelativeTo(null);
         installNavigationIcons();
+        setAccount(signedInAccount);
+    }
+
+ 
+    //set the dashboard username and role
+    public void setAccount(Account acc) {
+        if (acc == null) {
+            acc = signedInAccount;
+        }
+        this.account = acc;
+        if (acc != null) signedInAccount = acc;
+        if (acc == null) {
+            userName.setText("Guest");
+            userRole.setText("Staff");
+            return;
+        }
+        userName.setText(acc.getDisplayName());
+        userRole.setText(roleLabel(acc));
+    }
+
+    public static Account getSignedInAccount() { return signedInAccount; }
+
+    private String roleLabel(Account acc) {
+        if ("ADMIN".equalsIgnoreCase(acc.getRole()) || "Administrator".equalsIgnoreCase(acc.getRole())) 
+            return "Administrator";
+        if ("PHARMACIST".equalsIgnoreCase(acc.getRole()) || "Pharmacist".equalsIgnoreCase(acc.getRole())
+                || "pharmacy".equalsIgnoreCase(acc.getUsername())) 
+            return "Pharmacist";
+        return "Staff";
     }
 
     private void installNavigationIcons() {
@@ -44,6 +76,14 @@ public class MediStockMain extends javax.swing.JFrame {
         }
     }
 
+    public MediStockMain(Account account) {
+        this();
+        setAccount(account);
+        if (account != null) {
+            setTitle("MediStock | " + account.getDisplayName());
+        }
+    }
+
   
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -53,8 +93,8 @@ public class MediStockMain extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         topbarPanel = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        userName = new javax.swing.JLabel();
+        userRole = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -72,23 +112,23 @@ public class MediStockMain extends javax.swing.JFrame {
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         pnlSummarCards = new javax.swing.JPanel();
-        pnlTransactionCard = new javax.swing.JPanel();
+        pnlSales = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
+        revenueValue = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        pnlTransactionCard1 = new javax.swing.JPanel();
+        pnlTransaction = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        transactionValue = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        pnlTransactionCard3 = new javax.swing.JPanel();
-        jLabel18 = new javax.swing.JLabel();
-        jLabel19 = new javax.swing.JLabel();
+        pnlItemSold = new javax.swing.JPanel();
+        totalItemSold = new javax.swing.JLabel();
+        itemSoldValue = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
-        pnlTransactionCard2 = new javax.swing.JPanel();
-        jLabel15 = new javax.swing.JLabel();
-        jLabel16 = new javax.swing.JLabel();
+        pnlPrescription = new javax.swing.JPanel();
+        prescriptionHandled = new javax.swing.JLabel();
+        prescriptionHandleValue = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         jLabel23 = new javax.swing.JLabel();
@@ -105,7 +145,6 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlDashboard = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
-        jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -128,9 +167,9 @@ public class MediStockMain extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel6.setText("Pharmacy Admin");
+        userName.setText("Pharmacy Admin");
 
-        jLabel7.setText("Administrator");
+        userRole.setText("Administrator");
 
         jButton1.setBackground(new java.awt.Color(252, 5, 5));
         jButton1.setText("Sign Out");
@@ -147,8 +186,8 @@ public class MediStockMain extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(50, 50, 50)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7))
+                    .addComponent(userName)
+                    .addComponent(userRole))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
                 .addComponent(jButton1)
                 .addGap(25, 25, 25))
@@ -156,9 +195,9 @@ public class MediStockMain extends javax.swing.JFrame {
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
                 .addGap(1, 1, 1)
-                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(userRole, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
@@ -336,120 +375,120 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlSummarCards.setBackground(new java.awt.Color(244, 247, 251));
         pnlSummarCards.setLayout(new java.awt.GridLayout(1, 4, 16, 0));
 
-        pnlTransactionCard.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTransactionCard.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        pnlTransactionCard.setPreferredSize(new java.awt.Dimension(100, 50));
+        pnlSales.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSales.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlSales.setPreferredSize(new java.awt.Dimension(100, 50));
 
         jLabel1.setText("Today's sales");
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel11.setText("0");
+        revenueValue.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        revenueValue.setText("0");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jLabel4.setText("1 completed transaction today");
+        jLabel4.setText("Total revenue from completed sales");
 
-        javax.swing.GroupLayout pnlTransactionCardLayout = new javax.swing.GroupLayout(pnlTransactionCard);
-        pnlTransactionCard.setLayout(pnlTransactionCardLayout);
-        pnlTransactionCardLayout.setHorizontalGroup(
-            pnlTransactionCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCardLayout.createSequentialGroup()
+        javax.swing.GroupLayout pnlSalesLayout = new javax.swing.GroupLayout(pnlSales);
+        pnlSales.setLayout(pnlSalesLayout);
+        pnlSalesLayout.setHorizontalGroup(
+            pnlSalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlSalesLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addGroup(pnlTransactionCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlSalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
-                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(revenueValue, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pnlTransactionCardLayout.setVerticalGroup(
-            pnlTransactionCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCardLayout.createSequentialGroup()
+        pnlSalesLayout.setVerticalGroup(
+            pnlSalesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlSalesLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(revenueValue, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel4)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlSummarCards.add(pnlTransactionCard);
+        pnlSummarCards.add(pnlSales);
 
-        pnlTransactionCard1.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTransactionCard1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        pnlTransactionCard1.setPreferredSize(new java.awt.Dimension(100, 50));
+        pnlTransaction.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTransaction.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlTransaction.setPreferredSize(new java.awt.Dimension(100, 50));
 
         jLabel12.setText("Transactions today");
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel13.setText("0");
+        transactionValue.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        transactionValue.setText("0");
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jLabel14.setText("Completed POS sales");
+        jLabel14.setText("Numbe of completed sales");
 
-        javax.swing.GroupLayout pnlTransactionCard1Layout = new javax.swing.GroupLayout(pnlTransactionCard1);
-        pnlTransactionCard1.setLayout(pnlTransactionCard1Layout);
-        pnlTransactionCard1Layout.setHorizontalGroup(
-            pnlTransactionCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard1Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlTransactionLayout = new javax.swing.GroupLayout(pnlTransaction);
+        pnlTransaction.setLayout(pnlTransactionLayout);
+        pnlTransactionLayout.setHorizontalGroup(
+            pnlTransactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTransactionLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addGroup(pnlTransactionCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlTransactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel12)
-                    .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(transactionValue, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel14))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pnlTransactionCard1Layout.setVerticalGroup(
-            pnlTransactionCard1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard1Layout.createSequentialGroup()
+        pnlTransactionLayout.setVerticalGroup(
+            pnlTransactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTransactionLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel12)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(transactionValue, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel14)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlSummarCards.add(pnlTransactionCard1);
+        pnlSummarCards.add(pnlTransaction);
 
-        pnlTransactionCard3.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTransactionCard3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        pnlTransactionCard3.setPreferredSize(new java.awt.Dimension(100, 50));
+        pnlItemSold.setBackground(new java.awt.Color(255, 255, 255));
+        pnlItemSold.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlItemSold.setPreferredSize(new java.awt.Dimension(100, 50));
 
-        jLabel18.setText("Low-stock items");
+        totalItemSold.setText("Items sold");
 
-        jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel19.setText("0");
+        itemSoldValue.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        itemSoldValue.setText("0");
 
         jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jLabel20.setText("Reoder attention");
+        jLabel20.setText("Total medicine units sold");
 
         jLabel21.setText("Reoder attention");
 
         jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         jLabel22.setText("Reoder attention");
 
-        javax.swing.GroupLayout pnlTransactionCard3Layout = new javax.swing.GroupLayout(pnlTransactionCard3);
-        pnlTransactionCard3.setLayout(pnlTransactionCard3Layout);
-        pnlTransactionCard3Layout.setHorizontalGroup(
-            pnlTransactionCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard3Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlItemSoldLayout = new javax.swing.GroupLayout(pnlItemSold);
+        pnlItemSold.setLayout(pnlItemSoldLayout);
+        pnlItemSoldLayout.setHorizontalGroup(
+            pnlItemSoldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlItemSoldLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addGroup(pnlTransactionCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel18)
-                    .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlItemSoldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(totalItemSold)
+                    .addComponent(itemSoldValue, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel21)
                     .addComponent(jLabel20)
                     .addComponent(jLabel22))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pnlTransactionCard3Layout.setVerticalGroup(
-            pnlTransactionCard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard3Layout.createSequentialGroup()
+        pnlItemSoldLayout.setVerticalGroup(
+            pnlItemSoldLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlItemSoldLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel18)
+                .addComponent(totalItemSold)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(itemSoldValue, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel20)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -459,45 +498,45 @@ public class MediStockMain extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlSummarCards.add(pnlTransactionCard3);
+        pnlSummarCards.add(pnlItemSold);
 
-        pnlTransactionCard2.setBackground(new java.awt.Color(255, 255, 255));
-        pnlTransactionCard2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
-        pnlTransactionCard2.setPreferredSize(new java.awt.Dimension(100, 50));
+        pnlPrescription.setBackground(new java.awt.Color(255, 255, 255));
+        pnlPrescription.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        pnlPrescription.setPreferredSize(new java.awt.Dimension(100, 50));
 
-        jLabel15.setText("Espenses today");
+        prescriptionHandled.setText("Prescription");
 
-        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel16.setText("0");
+        prescriptionHandleValue.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        prescriptionHandleValue.setText("0");
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        jLabel17.setText("Recorded operating expenses");
+        jLabel17.setText("Number of prescription handled");
 
-        javax.swing.GroupLayout pnlTransactionCard2Layout = new javax.swing.GroupLayout(pnlTransactionCard2);
-        pnlTransactionCard2.setLayout(pnlTransactionCard2Layout);
-        pnlTransactionCard2Layout.setHorizontalGroup(
-            pnlTransactionCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard2Layout.createSequentialGroup()
+        javax.swing.GroupLayout pnlPrescriptionLayout = new javax.swing.GroupLayout(pnlPrescription);
+        pnlPrescription.setLayout(pnlPrescriptionLayout);
+        pnlPrescriptionLayout.setHorizontalGroup(
+            pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addGroup(pnlTransactionCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel15)
-                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(prescriptionHandled)
+                    .addComponent(prescriptionHandleValue, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel17))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        pnlTransactionCard2Layout.setVerticalGroup(
-            pnlTransactionCard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTransactionCard2Layout.createSequentialGroup()
+        pnlPrescriptionLayout.setVerticalGroup(
+            pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel15)
+                .addComponent(prescriptionHandled)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(prescriptionHandleValue, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel17)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlSummarCards.add(pnlTransactionCard2);
+        pnlSummarCards.add(pnlPrescription);
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -544,14 +583,14 @@ public class MediStockMain extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
             },
             new String [] {
-                "RECEIPT", "CUSTOMER", "PAYMENT", "TOTAL", "DATE"
+                "RECEIPT", "CUSTOMER", "PAYMENT"
             }
         ));
         jScrollPane3.setViewportView(jTable1);
@@ -696,14 +735,6 @@ public class MediStockMain extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(244, 247, 251));
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setText("+ Record expense");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
-            }
-        });
-
         jButton3.setBackground(new java.awt.Color(40, 118, 210));
         jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
@@ -719,9 +750,7 @@ public class MediStockMain extends javax.swing.JFrame {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap(27, Short.MAX_VALUE)
-                .addComponent(jButton2)
-                .addGap(18, 18, 18)
+                .addContainerGap(180, Short.MAX_VALUE)
                 .addComponent(jButton3)
                 .addGap(25, 25, 25))
         );
@@ -729,9 +758,7 @@ public class MediStockMain extends javax.swing.JFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
+                .addComponent(jButton3)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -740,7 +767,7 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlDashboardLayout.setHorizontalGroup(
             pnlDashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlDashboardLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addGap(20, 20, 20)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -748,10 +775,10 @@ public class MediStockMain extends javax.swing.JFrame {
         pnlDashboardLayout.setVerticalGroup(
             pnlDashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(pnlDashboardLayout.createSequentialGroup()
-                .addGap(14, 14, 14)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDashboardLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel8)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout contentPanelLayout = new javax.swing.GroupLayout(contentPanel);
@@ -807,13 +834,11 @@ public class MediStockMain extends javax.swing.JFrame {
         loginFrame.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-        
-    }//GEN-LAST:event_jButton2ActionPerformed
-
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+ dispose();
+        PointofSaleFrame pos = new PointofSaleFrame();
+        pos.setLocationRelativeTo(null);
+        pos.setVisible(true);        
         
     }//GEN-LAST:event_jButton3ActionPerformed
 
@@ -855,21 +880,15 @@ public class MediStockMain extends javax.swing.JFrame {
     private javax.swing.JButton btnPrescription;
     private javax.swing.JButton btnSaleReceipt;
     private javax.swing.JPanel contentPanel;
+    private javax.swing.JLabel itemSoldValue;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
-    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
@@ -880,8 +899,6 @@ public class MediStockMain extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLayeredPane jLayeredPane1;
@@ -900,14 +917,21 @@ public class MediStockMain extends javax.swing.JFrame {
     private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblWorkspace;
     private javax.swing.JPanel pnlDashboard;
+    private javax.swing.JPanel pnlItemSold;
+    private javax.swing.JPanel pnlPrescription;
+    private javax.swing.JPanel pnlSales;
     private javax.swing.JPanel pnlStocksAlerts;
     private javax.swing.JPanel pnlSummarCards;
-    private javax.swing.JPanel pnlTransactionCard;
-    private javax.swing.JPanel pnlTransactionCard1;
-    private javax.swing.JPanel pnlTransactionCard2;
-    private javax.swing.JPanel pnlTransactionCard3;
+    private javax.swing.JPanel pnlTransaction;
+    private javax.swing.JLabel prescriptionHandleValue;
+    private javax.swing.JLabel prescriptionHandled;
+    private javax.swing.JLabel revenueValue;
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
+    private javax.swing.JLabel totalItemSold;
+    private javax.swing.JLabel transactionValue;
+    private javax.swing.JLabel userName;
+    private javax.swing.JLabel userRole;
     // End of variables declaration//GEN-END:variables
     
 }

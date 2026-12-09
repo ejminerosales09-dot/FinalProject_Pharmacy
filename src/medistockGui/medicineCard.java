@@ -20,6 +20,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
+import medistockModel.Account;
 import medistockModel.Medicine;  
                
 public class medicineCard extends javax.swing.JPanel {
@@ -34,6 +35,7 @@ private Medicine medicine;
     
     private SelectionListener selectionListener;
     private Color normalBackground;
+    
                                     
        
  
@@ -47,6 +49,7 @@ private Medicine medicine;
      installClickHandling();
     setMedicine(medicine);
   }
+
   
   public void setSelectionListner(SelectionListener listener) {
       this.selectionListener = listener;
