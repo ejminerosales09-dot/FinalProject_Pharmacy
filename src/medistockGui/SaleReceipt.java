@@ -1,5 +1,6 @@
 package medistockGui;
 
+import javax.swing.table.DefaultTableModel;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -11,6 +12,7 @@ public class SaleReceipt extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SaleReceipt.class.getName());
 
     public SaleReceipt() {
+
         initComponents();
 
         if (java.beans.Beans.isDesignTime()) {
@@ -18,9 +20,13 @@ public class SaleReceipt extends javax.swing.JFrame {
         }
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800, 600);
+        setSize(1100, 650);
         setLocationRelativeTo(null);
+
         installNavigationIcons();
+
+        loadTransactions();
+
     }
 
     private void installNavigationIcons() {
@@ -28,6 +34,26 @@ public class SaleReceipt extends javax.swing.JFrame {
         btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
         btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
         btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
+    }
+
+    private void loadTransactions() {
+
+        DefaultTableModel model
+                = (DefaultTableModel) tblTransactions.getModel();
+
+        model.setRowCount(0);
+
+        for (SalesTransaction transaction
+                : TransactionStorage.getTransactions()) {
+
+            model.addRow(new Object[]{
+                transaction.getReceiptNo(),
+                transaction.getCustomer(),
+                transaction.getPayment(),
+                transaction.getTotal()
+
+            });
+        }
     }
 
     /**
@@ -56,7 +82,7 @@ public class SaleReceipt extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblList = new javax.swing.JTable();
+        tblTransactions = new javax.swing.JTable();
         sidebarPanel = new javax.swing.JPanel();
         btnDashboard = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
@@ -139,8 +165,10 @@ public class SaleReceipt extends javax.swing.JFrame {
         jLabel4.setText("Sales and Receipt");
         topbarPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
 
-        tblList.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
-        tblList.setModel(new javax.swing.table.DefaultTableModel(
+        tblTransactions.setBackground(new java.awt.Color(255, 255, 255));
+        tblTransactions.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        tblTransactions.setForeground(new java.awt.Color(0, 0, 0));
+        tblTransactions.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -148,7 +176,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 "Receipt No", "Customer", "Payment", "Total"
             }
         ));
-        jScrollPane2.setViewportView(tblList);
+        jScrollPane2.setViewportView(tblTransactions);
 
         topbarPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 740, 380));
 
@@ -200,7 +228,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 btnPrescriptionActionPerformed(evt);
             }
         });
-        sidebarPanel.add(btnPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 180, 45));
+        sidebarPanel.add(btnPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 205, 45));
 
         btnSaleReceipt.setBackground(new java.awt.Color(23, 53, 109));
         btnSaleReceipt.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
@@ -214,7 +242,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 btnSaleReceiptActionPerformed(evt);
             }
         });
-        sidebarPanel.add(btnSaleReceipt, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 200, 45));
+        sidebarPanel.add(btnSaleReceipt, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 190, 45));
 
         lblWorkspace.setFont(new java.awt.Font("Segoe UI Black", 1, 16)); // NOI18N
         lblWorkspace.setForeground(new java.awt.Color(255, 255, 255));
@@ -296,7 +324,7 @@ public class SaleReceipt extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblWorkspace;
     private javax.swing.JPanel sidebarPanel;
-    private javax.swing.JTable tblList;
+    private javax.swing.JTable tblTransactions;
     private javax.swing.JPanel topbarPanel;
     // End of variables declaration//GEN-END:variables
 
