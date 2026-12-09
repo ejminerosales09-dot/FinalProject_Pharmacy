@@ -23,6 +23,7 @@ public class Login extends javax.swing.JFrame {
 
     public Login() {
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/mediResources/MediStockLogo.png")).getImage());
         try {
             AccountFileRepository.initFile();
         } catch (IOException exception) {

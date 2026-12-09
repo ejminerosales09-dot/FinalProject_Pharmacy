@@ -32,6 +32,34 @@ public final class AccountFileRepository {
             }
             seedAccountIfMissing(ADMIN_USERNAME, "MediStock Admin", ADMIN_PASSWORD, "ADMIN");
             seedAccountIfMissing(PHARMACY_USERNAME, "Pharmacy", PHARMACY_PASSWORD, "PHARMACIST");
+            ensureAccountRole(ADMIN_USERNAME, "ADMIN");
+            ensureAccountRole(PHARMACY_USERNAME, "PHARMACIST");
+        }
+    }
+
+    private static void ensureAccountRole(String username, String role) throws IOException {
+        List<String> lines = Files.readAllLines(ACCOUNT_FILE, StandardCharsets.UTF_8);
+        boolean changed = false;
+
+        for (int i = 0; i < lines.size(); i++) {
+            String[] fields = lines.get(i).split("\\|", -1);
+            if (fields.length < 4 || !fields[0].equalsIgnoreCase(username)) {
+                continue;
+            }
+
+            if (fields.length == 4) {
+                fields = java.util.Arrays.copyOf(fields, 5);
+            }
+            if (!role.equalsIgnoreCase(fields[4])) {
+                fields[4] = role;
+                lines.set(i, String.join("|", fields));
+                changed = true;
+            }
+            break;
+        }
+
+        if (changed) {
+            Files.write(ACCOUNT_FILE, lines, StandardCharsets.UTF_8);
         }
     }
 

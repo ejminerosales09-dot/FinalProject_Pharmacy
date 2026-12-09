@@ -1,0 +1,2 @@
+RX-TEST-001|Alex Santos|35|12 Mabini St, Kalibo|09171234567|Dr. Maria Reyes|2026-12-01|2027-12-01|Amoxicillin|20|20|0|Take one capsule every 8 hours|ACTIVE
+RX-TEST-002|Jamie Cruz|42|8 Rizal Ave, Kalibo|09181234567|Dr. Daniel Lim|2026-12-01|2027-06-01|Amlodipine|30|30|2|Take one tablet once daily|ACTIVE

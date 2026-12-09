@@ -3,5 +3,6 @@
 /dist/
 /nbproject/private/
 
-# Local account data
-/data/accounts.txt
+# Local account and sales data
+/data/*
+!/data/prescriptions.txt

@@ -6,12 +6,17 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
 import java.util.List;
+import java.util.ArrayList;
 import medistockModel.Medicine;
 import medistockModel.MedicineData;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Rectangle;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.HashSet;
@@ -36,12 +41,78 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 public class PointofSaleFrame extends javax.swing.JFrame {
+    private static final BigDecimal VAT_RATE = new BigDecimal("0.12");
+    private static final Path SALES_FILE = Path.of("data", "sales.txt");
+    private static final List<SaleRecord> SALES = new ArrayList<>();
+
+    // Load saved sales before the dashboard or history reads them.
+    static {
+        try {
+            loadSales();
+        } catch (IOException exception) {
+            throw new ExceptionInInitializerError(exception);
+        }
+    }
+
+    public record SaleRecord(String receiptNo, String customer, String payment,
+                             BigDecimal total, int itemCount, LocalDate saleDate) { }
+
+    public static List<SaleRecord> getSales() {
+        return List.copyOf(SALES);
+    }
+
+    // Read the pipe-separated sales file into the in-memory list.
+    private static void loadSales() throws IOException {
+        Files.createDirectories(SALES_FILE.getParent());
+        if (Files.notExists(SALES_FILE)) {
+            Files.createFile(SALES_FILE);
+        }
+        for (String line : Files.readAllLines(SALES_FILE, StandardCharsets.UTF_8)) {
+            String[] fields = line.split("\\|", -1);
+            if (fields.length != 6) {
+                continue;
+            }
+            SALES.add(new SaleRecord(
+                    decodeSaleField(fields[0]),
+                    decodeSaleField(fields[1]),
+                    decodeSaleField(fields[2]),
+                    new BigDecimal(fields[3]),
+                    Integer.parseInt(fields[4]),
+                    LocalDate.parse(fields[5])));
+        }
+    }
+
+    // Append one completed sale so earlier receipts remain unchanged.
+    private static void saveSale(SaleRecord sale) throws IOException {
+        String line = String.join("|",
+                encodeSaleField(sale.receiptNo()),
+                encodeSaleField(sale.customer()),
+                encodeSaleField(sale.payment()),
+                sale.total().toPlainString(),
+                Integer.toString(sale.itemCount()),
+                sale.saleDate().toString());
+        Files.writeString(SALES_FILE, line + System.lineSeparator(),
+                StandardCharsets.UTF_8, StandardOpenOption.CREATE,
+                StandardOpenOption.APPEND);
+    }
+
+    // Store text fields safely when they contain separators or newlines.
+    private static String encodeSaleField(String value) {
+        return java.util.Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(value.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static String decodeSaleField(String value) {
+        return new String(java.util.Base64.getUrlDecoder().decode(value),
+                StandardCharsets.UTF_8);
+    }
 
     private static final java.util.logging.Logger logger
             = java.util.logging.Logger.getLogger(PointofSaleFrame.class.getName());
 
     public PointofSaleFrame() {
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/mediResources/MediStockLogo.png")).getImage());
         populateCategoryComboBox();
         searchBarPos.getDocument().addDocumentListener(new DocumentListener() {
             @Override
@@ -1016,8 +1087,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         for (Medicine m : medicines) {
             boolean matchesSearch = query.isEmpty()
                     || m.getBrandName().toLowerCase(Locale.ROOT).contains(query)
-                    || m.getGenericName().toLowerCase(Locale.ROOT).contains(query)
-                    || m.getSku().toLowerCase(Locale.ROOT).contains(query);
+                    || m.getGenericName().toLowerCase(Locale.ROOT).contains(query);
             boolean matchesCategory = category.equalsIgnoreCase("All categories")
                     || m.getCategory().equalsIgnoreCase(category);
             if (!matchesSearch || !matchesCategory) continue;
@@ -1178,17 +1248,54 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     }
 
     //Discount and change
-    private BigDecimal getDiscountAmount() {
+    // Senior/PWD prices are treated as VAT-exempt before the 20% discount.
+    private boolean isSeniorOrPwd() {
         String type = String.valueOf(cbDiscountType.getSelectedItem());
-        if (!type.startsWith("PWD") && !type.startsWith("Senior")) {
+        return type.startsWith("PWD") || type.startsWith("Senior");
+    }
+
+    // Extract the VAT-exclusive amount from the VAT-inclusive shelf prices.
+    private BigDecimal getVatExemptSales() {
+        if (!isSeniorOrPwd()) {
             return BigDecimal.ZERO;
         }
-        return cart.getSubtotal().multiply(new BigDecimal("0.20"))
+        return cart.getSubtotal().divide(BigDecimal.ONE.add(VAT_RATE), 2,
+                java.math.RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal getDiscountAmount() {
+        if (!isSeniorOrPwd()) {
+            return BigDecimal.ZERO;
+        }
+        return getVatExemptSales().multiply(new BigDecimal("0.20"))
                 .setScale(2, java.math.RoundingMode.HALF_UP);
     }
 
     private BigDecimal getDiscountedTotal() {
-        return cart.getSubtotal().subtract(getDiscountAmount());
+        BigDecimal amountBeforeDiscount = isSeniorOrPwd()
+                ? getVatExemptSales() : cart.getSubtotal();
+        return amountBeforeDiscount.subtract(getDiscountAmount());
+    }
+
+    // Extract VAT from VAT-inclusive prices after any regular discount.
+    private BigDecimal getVatAmount() {
+        if (isSeniorOrPwd()) {
+            return BigDecimal.ZERO;
+        }
+        return getDiscountedTotal().subtract(getVatableSales());
+    }
+
+    private BigDecimal getVatableSales() {
+        if (isSeniorOrPwd()) {
+            return BigDecimal.ZERO;
+        }
+        return getDiscountedTotal().divide(BigDecimal.ONE.add(VAT_RATE), 2,
+                java.math.RoundingMode.HALF_UP);
+    }
+
+    // Prices already include VAT, so tax is not added a second time.
+    private BigDecimal getTotalDue() {
+        return getDiscountedTotal();
     }
 
     private BigDecimal getCashReceived() {
@@ -1207,7 +1314,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         BigDecimal cashReceived = getCashReceived();
         BigDecimal change = cashReceived == null
                 ? BigDecimal.ZERO
-                : cashReceived.subtract(getDiscountedTotal()).max(BigDecimal.ZERO);
+                : cashReceived.subtract(getTotalDue()).max(BigDecimal.ZERO);
         changeValue.setText(CartItemPanel.formatPeso(change));
     }
 
@@ -1221,7 +1328,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         }
         lblTotalItem.setText(text);
         subtotalValue.setText(CartItemPanel.formatPeso(cart.getSubtotal()));
-        totalDueValue.setText(CartItemPanel.formatPeso(getDiscountedTotal()));
+        totalDueValue.setText(CartItemPanel.formatPeso(getTotalDue()));
         updatePaymentSummary();
     }
 
@@ -1373,7 +1480,10 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             return;
         }
 
-        BigDecimal total = cart.getSubtotal().subtract(discount);
+        BigDecimal taxableSales = getVatableSales();
+        BigDecimal vatAmount = getVatAmount();
+        BigDecimal vatExemptSales = getVatExemptSales();
+        BigDecimal total = getTotalDue();
         if (cashReceived.compareTo(total) < 0) {
             JOptionPane.showMessageDialog(this,
                     "Amount received is less than the total due.",
@@ -1395,22 +1505,24 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         String receiptNo
                 = "R-" + System.currentTimeMillis();
 
-// Create transaction
-        SalesTransaction transaction
-                = new SalesTransaction(
-                        receiptNo,
-                        customer,
-                        payment,
-                        total.doubleValue()
-                );
-
-// Save transaction
-        TransactionStorage.addTransaction(transaction);
+        // Write to disk before updating the in-memory sales list.
+        SaleRecord sale = new SaleRecord(receiptNo, customer, payment, total,
+                cart.getTotalItemCount(), LocalDate.now());
+        try {
+            saveSale(sale);
+        } catch (IOException exception) {
+            JOptionPane.showMessageDialog(this,
+                    "Could not save the sale. The receipt was not completed.",
+                    "Save error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        SALES.add(sale);
         
         printReceipt receipt = new printReceipt();
-        receipt.setSaleData(cart, customerNameTxFd.getText().trim(),
+        receipt.setSaleData(cart, receiptNo, customer,
                 String.valueOf(cbPaymentMethod.getSelectedItem()),
-                cashReceived, discount, total);
+                cashReceived, discount, total, taxableSales, vatAmount,
+                vatExemptSales);
         receipt.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         receipt.setLocationRelativeTo(this);
         receipt.setVisible(true);

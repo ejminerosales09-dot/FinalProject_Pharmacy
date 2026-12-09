@@ -29,6 +29,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
     public CreateAccountFrame(Login loginFrame) {
         this.loginFrame = loginFrame;
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/mediResources/MediStockLogo.png")).getImage());
         setupPlaceholders();
  
         setMinimumSize(new Dimension(820, 540));
@@ -107,7 +108,6 @@ public class CreateAccountFrame extends javax.swing.JFrame {
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
@@ -209,7 +209,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
                         .addGap(315, 315, 315)
                         .addComponent(statusLabel))
                     .addGroup(formPanelLayout.createSequentialGroup()
-                        .addGap(30, 30, 30)
+                        .addGap(44, 44, 44)
                         .addComponent(formTitleLabel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel1)
@@ -231,7 +231,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
                 .addGroup(formPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
                     .addComponent(jLabel2))
-                .addContainerGap(19, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -248,7 +248,7 @@ public class CreateAccountFrame extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(68, 68, 68)
                 .addComponent(formPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(88, Short.MAX_VALUE))
+                .addContainerGap(106, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -344,7 +344,6 @@ public class CreateAccountFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    
     private javax.swing.JPasswordField confirmPasswordField;
     private javax.swing.JLabel confirmPasswordLabel;
     private javax.swing.JButton createButton;

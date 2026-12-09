@@ -16,6 +16,7 @@ public class Prescription extends javax.swing.JFrame {
   
     public Prescription() {
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/mediResources/MediStockLogo.png")).getImage());
          //logic for username and role in topbar
         medistockModel.Account acc = MediStockMain.getSignedInAccount();
         if (acc != null) userName.setText(acc.getDisplayName());

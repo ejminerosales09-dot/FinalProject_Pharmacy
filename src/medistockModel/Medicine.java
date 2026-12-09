@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 
 public class Medicine {
     private final String medicineId;
-    private final String sku;
     private final String brandName;
     private final String genericName;
     private final String strength;
@@ -17,12 +16,11 @@ public class Medicine {
     private final boolean prescriptionRequired;
 
 
-    public Medicine(String medicineId, String sku, String brandName, String genericName,
+    public Medicine(String medicineId, String brandName, String genericName,
                     String strength, String dosageForm, String category,
                     BigDecimal sellingPrice, boolean prescriptionRequired) {
         
         this.medicineId = medicineId.trim();
-        this.sku = sku.trim().toUpperCase();
         this.brandName = brandName.trim();
         this.genericName = genericName.trim();
         this.strength = strength.trim();
@@ -36,9 +34,6 @@ public class Medicine {
 
     public String getMedicineId() {
         return medicineId; 
-    }
-    public String getSku() {
-        return sku; 
     }
     public String getBrandName() { 
         return brandName;

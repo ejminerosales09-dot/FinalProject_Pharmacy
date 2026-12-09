@@ -4,8 +4,11 @@ import javax.swing.table.DefaultTableModel;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.Locale;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class SaleReceipt extends javax.swing.JFrame {
 
@@ -14,6 +17,7 @@ public class SaleReceipt extends javax.swing.JFrame {
     public SaleReceipt() {
 
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/mediResources/MediStockLogo.png")).getImage());
         
         //logic for username and role in topbar
         medistockModel.Account acc = MediStockMain.getSignedInAccount();
@@ -32,6 +36,22 @@ public class SaleReceipt extends javax.swing.JFrame {
 
         installNavigationIcons();
 
+        searchBar.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent event) {
+                loadTransactions();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent event) {
+                loadTransactions();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent event) {
+                loadTransactions();
+            }
+        });
         loadTransactions();
 
     }
@@ -49,18 +69,35 @@ public class SaleReceipt extends javax.swing.JFrame {
                 = (DefaultTableModel) tblTransactions.getModel();
 
         model.setRowCount(0);
+        String query = searchBar.getText().trim().toLowerCase(Locale.ROOT);
 
-        for (SalesTransaction transaction
-                : TransactionStorage.getTransactions()) {
+        for (PointofSaleFrame.SaleRecord sale : PointofSaleFrame.getSales()) {
+            if (!matchesSearch(sale, query)) {
+                continue;
+            }
 
             model.addRow(new Object[]{
-                transaction.getReceiptNo(),
-                transaction.getCustomer(),
-                transaction.getPayment(),
-                transaction.getTotal()
+                sale.receiptNo(),
+                sale.customer(),
+                sale.payment(),
+                sale.total(),
+                sale.saleDate()
 
             });
         }
+    }
+
+    // Match receipt numbers and customer names while typing.
+    private boolean matchesSearch(PointofSaleFrame.SaleRecord sale, String query) {
+        if (query.isEmpty()) {
+            return true;
+        }
+        return containsIgnoreCase(sale.receiptNo(), query)
+                || containsIgnoreCase(sale.customer(), query);
+    }
+
+    private boolean containsIgnoreCase(String value, String query) {
+        return value != null && value.toLowerCase(Locale.ROOT).contains(query);
     }
 
     /**
@@ -84,6 +121,7 @@ public class SaleReceipt extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblTransactions = new javax.swing.JTable();
         jPanel4 = new javax.swing.JPanel();
+        searchBar = new javax.swing.JTextField();
         sidebarPanel = new javax.swing.JPanel();
         btnDashboard = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
@@ -123,7 +161,7 @@ public class SaleReceipt extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Liberation Sans", 0, 24)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 51, 102));
         jLabel4.setText("Sales and Receipt");
-        contentPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+        contentPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
 
         tblTransactions.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
         tblTransactions.setForeground(new java.awt.Color(0, 0, 0));
@@ -151,6 +189,7 @@ public class SaleReceipt extends javax.swing.JFrame {
         );
 
         contentPanel.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 280, 210, -1));
+        contentPanel.add(searchBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 450, -1));
 
         sidebarPanel.setBackground(new java.awt.Color(23, 53, 109));
         sidebarPanel.setPreferredSize(new java.awt.Dimension(160, 480));
@@ -273,9 +312,9 @@ public class SaleReceipt extends javax.swing.JFrame {
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(0, 0, 0)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 286, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 294, Short.MAX_VALUE)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(17, 17, 17))
         );
@@ -308,8 +347,8 @@ public class SaleReceipt extends javax.swing.JFrame {
             .addComponent(sidebarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(contentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 443, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, 0)
+                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -372,6 +411,7 @@ public class SaleReceipt extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblWorkspace;
+    private javax.swing.JTextField searchBar;
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JTable tblTransactions;
     private javax.swing.JLabel userName;
