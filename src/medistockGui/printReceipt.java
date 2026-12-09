@@ -9,6 +9,11 @@
 
 package medistockGui;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import medistockModel.PosCart;
+
    
   
                
@@ -19,14 +24,45 @@ public class printReceipt extends javax.swing.JFrame {
        
                                     
        
-    /**
-     * Creates new form printReceipt
-     */
+ 
     public printReceipt() {
         initComponents();
     }
                                                              
-                                      
+    public void setSaleData(
+        PosCart cart,
+        String customerName,
+        String paymentMethodText,
+        BigDecimal cashReceived,
+        BigDecimal discountAmount,
+        BigDecimal total) {
+
+    lblCustomer.setText(customerName);
+    lblDate.setText(LocalDateTime.now()
+            .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")));
+    lblReceiptNo.setText("Receipt: " + System.currentTimeMillis());
+    lblCashier.setText("Cashier");
+
+    StringBuilder itemLines = new StringBuilder();
+    for (var item : cart.getItems()) {
+        itemLines.append(item.getMedicine().getDisplayName())
+                .append("  x").append(item.getQuantity())
+                .append("  ₱").append(item.getLineTotal())
+                .append("\n");
+    }
+    jTextArea1.setText(itemLines.toString());
+
+    BigDecimal subtotal = cart.getSubtotal();
+    BigDecimal change = cashReceived.subtract(total);
+
+    receiptSubTotal.setText("₱" + subtotal);
+    receiptDiscountValue.setText("₱" + discountAmount);
+    receiptTotalValue1.setText("₱" + total);
+
+    paymentMethod.setText(paymentMethodText);
+    cashReceivedValue.setText("₱" + cashReceived);
+    changeValue.setText("₱" + change);
+}                                  
        
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -410,6 +446,7 @@ public class printReceipt extends javax.swing.JFrame {
         );
 
         pnlReceiptPaper.add(jPanel2, "card3");
+        ((java.awt.CardLayout) pnlReceiptPaper.getLayout()).show(pnlReceiptPaper, "card3");
 
         printScrollPane.setViewportView(pnlReceiptPaper);
 

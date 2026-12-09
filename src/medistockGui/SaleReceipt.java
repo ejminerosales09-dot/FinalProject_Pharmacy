@@ -27,7 +27,6 @@ public class SaleReceipt extends javax.swing.JFrame {
         btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
         btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
         btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
-        btnInventory.setIcon(new FlatSVGIcon("mediResources/btnInvetoryIcon.svg", 20, 20));
         btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
@@ -62,7 +61,6 @@ public class SaleReceipt extends javax.swing.JFrame {
         btnDashboard = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         btnPOS = new javax.swing.JButton();
-        btnInventory = new javax.swing.JButton();
         btnPrescription = new javax.swing.JButton();
         btnSaleReceipt = new javax.swing.JButton();
         lblWorkspace = new javax.swing.JLabel();
@@ -141,9 +139,7 @@ public class SaleReceipt extends javax.swing.JFrame {
         jLabel4.setText("Sales and Receipt");
         topbarPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
 
-        tblList.setBackground(new java.awt.Color(255, 255, 255));
         tblList.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
-        tblList.setForeground(new java.awt.Color(0, 0, 0));
         tblList.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -192,20 +188,6 @@ public class SaleReceipt extends javax.swing.JFrame {
         });
         sidebarPanel.add(btnPOS, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 205, 190, 45));
 
-        btnInventory.setBackground(new java.awt.Color(23, 53, 109));
-        btnInventory.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
-        btnInventory.setForeground(new java.awt.Color(255, 255, 255));
-        btnInventory.setText("Medicine Inventory");
-        btnInventory.setBorderPainted(false);
-        btnInventory.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnInventory.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnInventory.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnInventoryActionPerformed(evt);
-            }
-        });
-        sidebarPanel.add(btnInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 253, -1, 45));
-
         btnPrescription.setBackground(new java.awt.Color(23, 53, 109));
         btnPrescription.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         btnPrescription.setForeground(new java.awt.Color(255, 255, 255));
@@ -218,7 +200,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 btnPrescriptionActionPerformed(evt);
             }
         });
-        sidebarPanel.add(btnPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 301, 205, 45));
+        sidebarPanel.add(btnPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 180, 45));
 
         btnSaleReceipt.setBackground(new java.awt.Color(23, 53, 109));
         btnSaleReceipt.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
@@ -232,7 +214,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 btnSaleReceiptActionPerformed(evt);
             }
         });
-        sidebarPanel.add(btnSaleReceipt, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 349, 190, 45));
+        sidebarPanel.add(btnSaleReceipt, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 200, 45));
 
         lblWorkspace.setFont(new java.awt.Font("Segoe UI Black", 1, 16)); // NOI18N
         lblWorkspace.setForeground(new java.awt.Color(255, 255, 255));
@@ -281,13 +263,6 @@ public class SaleReceipt extends javax.swing.JFrame {
         pos.setVisible(true);
     }//GEN-LAST:event_btnPOSActionPerformed
 
-    private void btnInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventoryActionPerformed
-        dispose();
-        MedicineInventory inv = new MedicineInventory();
-        inv.setLocationRelativeTo(null);
-        inv.setVisible(true);
-    }//GEN-LAST:event_btnInventoryActionPerformed
-
     private void btnPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrescriptionActionPerformed
         dispose();
         Prescription rx = new Prescription();
@@ -304,7 +279,6 @@ public class SaleReceipt extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
-    private javax.swing.JButton btnInventory;
     private javax.swing.JButton btnPOS;
     private javax.swing.JButton btnPrescription;
     private javax.swing.JButton btnSaleReceipt;

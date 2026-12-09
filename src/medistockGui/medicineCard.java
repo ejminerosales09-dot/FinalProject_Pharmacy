@@ -10,22 +10,46 @@
 package medistockGui;
 
    
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Point;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.JComponent;
+import javax.swing.SwingUtilities;
 import medistockModel.Medicine;  
                
 public class medicineCard extends javax.swing.JPanel {
 
 private Medicine medicine;       
+
+    public interface SelectionListener{
+        void onMedicineSelected(Medicine medicine);
+    }
+    
+    private static final Color HOVER_BACKGROUND = new Color(240,246,255);
+    
+    private SelectionListener selectionListener;
+    private Color normalBackground;
                                     
        
  
     public medicineCard() {
         initComponents();
+        installClickHandling();
     }
   public medicineCard(Medicine medicine){
     initComponents();
      setPreferredSize(new Dimension(170, 140));
+     installClickHandling();
     setMedicine(medicine);
+  }
+  
+  public void setSelectionListner(SelectionListener listener) {
+      this.selectionListener = listener;
   }
   
   public void setMedicine(Medicine m){
@@ -39,7 +63,61 @@ private Medicine medicine;
   public Medicine getMedicine(){
       return medicine;
   }
+  
+  private void installClickHandling(){
+      normalBackground = getBackground();
+      
+        MouseAdapter handler = new MouseAdapter() {
+          @Override
+          public void mouseReleased(MouseEvent e) {
+             
+              if (SwingUtilities.isLeftMouseButton(e) && contains(toCardPoint(e))) {
+                  if (selectionListener != null && medicine != null) {
+                      selectionListener.onMedicineSelected(medicine);
+                  }
+              }
+  }
 
+          @Override
+          public void mouseEntered(MouseEvent e){
+              setBackground(HOVER_BACKGROUND);
+          }
+          
+          public void mouseExited(MouseEvent e){
+              if(!contains(toCardPoint(e))){
+                  setBackground(normalBackground);
+              }
+          }
+          
+        };
+        attachClickHandler(this,handler);
+        }
+
+  private Point toCardPoint(MouseEvent e) {
+      return SwingUtilities.convertPoint(e.getComponent(), e.getPoint(), this);
+  }
+
+  private static void attachClickHandler(Component component, MouseAdapter handler) {
+      component.addMouseListener(handler);
+      component.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      if (component instanceof Container) {
+          for (Component child : ((Container) component).getComponents()) {
+              attachClickHandler(child, handler);
+          }
+      }
+  }
+
+  private static void applyToolTip(Component component, String text) {
+      if (component instanceof JComponent) {
+          ((JComponent) component).setToolTipText(text);
+      }
+      if (component instanceof Container) {
+          for (Component child : ((Container) component).getComponents()) {
+              applyToolTip(child, text);
+          }
+      }
+  }
+        
 
                                                                                 
                                                                              

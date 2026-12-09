@@ -10,30 +10,74 @@ import javax.swing.SwingConstants;
 import java.util.List;
 import medistockModel.Medicine;
 import medistockModel.MedicineData;
-import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Rectangle;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JViewport;
+import javax.swing.Scrollable;
+import javax.swing.SwingUtilities;
+import medistockFile.PrescriptionFileRepository;
+import medistockModel.CartItem;
+import medistockModel.PosCart;
+import java.math.BigDecimal;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 public class PointofSaleFrame extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PointofSaleFrame.class.getName());
+    private static final java.util.logging.Logger logger = 
+            java.util.logging.Logger.getLogger(PointofSaleFrame.class.getName());
 
   
     public PointofSaleFrame() {
         initComponents();
         productlistGrid.setLayout(new java.awt.GridLayout(0, 3, 8, 10));
-
-jScrollPane3.setViewportView(productlistGrid);
-jScrollPane3.setHorizontalScrollBarPolicy(
-    javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        
+         jScrollPane3.setViewportView(productlistGrid);
+         jScrollPane3.setHorizontalScrollBarPolicy(
+                 javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
 );
-jScrollPane3.setVerticalScrollBarPolicy(
-    javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+            
+         jScrollPane3.setVerticalScrollBarPolicy(
+         javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
 );
 
         
         
         loadMedicineCards();
+        setupCart();
+cashRecievedTxt.getDocument().addDocumentListener(new DocumentListener() {
+    @Override
+    public void insertUpdate(DocumentEvent e) {
+        updatePaymentSummary();
+    }
 
-        
+    @Override
+    public void removeUpdate(DocumentEvent e) {
+        updatePaymentSummary();
+    }
+
+    @Override
+    public void changedUpdate(DocumentEvent e) {
+        updatePaymentSummary();
+    }
+});
+ cbDiscountType.addActionListener(e -> refreshSummary());
+ 
         if (java.beans.Beans.isDesignTime()) {
             return;
         }
@@ -53,7 +97,8 @@ jScrollPane3.setVerticalScrollBarPolicy(
     }
 
                                                
-    /** Opens the workspace for the signed-in user. */
+    //Opens the workspace for the signed-in user
+    
     public PointofSaleFrame(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -125,6 +170,12 @@ jScrollPane3.setVerticalScrollBarPolicy(
         DiscountValue = new javax.swing.JLabel();
         changeValue = new javax.swing.JLabel();
         btnCompleteSale = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -601,7 +652,7 @@ jScrollPane3.setVerticalScrollBarPolicy(
 
         customerNameTxFd.setText("Walk-in-Customer");
 
-        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PWD", "Item 2", "Item 3", "Item 4" }));
+        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "No Discount", "PWD(20%)", "Senior Citizen(20%)" }));
 
         prescriptioRequired.setText("Rx");
         prescriptioRequired.addActionListener(new java.awt.event.ActionListener() {
@@ -610,9 +661,7 @@ jScrollPane3.setVerticalScrollBarPolicy(
             }
         });
 
-        cbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Item 2", "Item 3", "Item 4" }));
-
-        cashRecievedTxt.setText("jTextField2");
+        cbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "GCash", "Maya", "Debit / Credit Card", "Bank tranfer" }));
 
         jPanel12.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -664,9 +713,21 @@ jScrollPane3.setVerticalScrollBarPolicy(
                     .addComponent(subtotalPOS3)
                     .addComponent(changeValue))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnCompleteSale, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
+                .addComponent(btnCompleteSale, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(12, 12, 12))
         );
+
+        jLabel9.setText("Customer / patient name");
+
+        jLabel10.setText("Discount type");
+
+        jLabel11.setText("Senior / PWD ID no.");
+
+        jLabel12.setText("Payment Method");
+
+        jLabel13.setText("Prescription");
+
+        jLabel14.setText("Cash received");
 
         javax.swing.GroupLayout cartPnlLayout = new javax.swing.GroupLayout(cartPnl);
         cartPnl.setLayout(cartPnlLayout);
@@ -681,27 +742,36 @@ jScrollPane3.setVerticalScrollBarPolicy(
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(16, 16, 16))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(customerNameTxFd, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
-                            .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(cartPnlLayout.createSequentialGroup()
-                            .addComponent(prescriptioRequired, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(cashRecievedTxt, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(20, 20, 20))
             .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(cartPnlLayout.createSequentialGroup()
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 368, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(scrollCartItem, javax.swing.GroupLayout.PREFERRED_SIZE, 368, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel14)
+                    .addComponent(jLabel9)
+                    .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(customerNameTxFd, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(cartPnlLayout.createSequentialGroup()
+                                .addComponent(prescriptioRequired, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cartPnlLayout.createSequentialGroup()
+                                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel10)
+                                    .addComponent(jLabel13))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel11)
+                                    .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel12))))
+                        .addComponent(cashRecievedTxt, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(20, 20, 20))
         );
         cartPnlLayout.setVerticalGroup(
             cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -712,26 +782,39 @@ jScrollPane3.setVerticalScrollBarPolicy(
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(cartPnlLayout.createSequentialGroup()
-                        .addGap(25, 25, 25)
+                        .addGap(10, 10, 10)
                         .addComponent(lblTotalItem)))
                 .addGap(8, 8, 8)
                 .addComponent(scrollCartItem, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addGap(8, 8, 8)
                 .addComponent(customerNameTxFd, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(7, 7, 7)
+                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel11))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cbDiscountType, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(discountIdNo, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(7, 7, 7)
+                .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel13))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(cartPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(prescriptioRequired, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cbPaymentMethod, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel14)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cashRecievedTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -844,6 +927,8 @@ jScrollPane3.setVerticalScrollBarPolicy(
     }
 
     
+    private JLabel emptyCartLabel;
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel DiscountValue;
     private javax.swing.JButton btnCompleteSale;
@@ -866,6 +951,11 @@ jScrollPane3.setVerticalScrollBarPolicy(
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -873,6 +963,7 @@ jScrollPane3.setVerticalScrollBarPolicy(
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -914,11 +1005,360 @@ jScrollPane3.setVerticalScrollBarPolicy(
         List<Medicine> medicines = MedicineData.getDefaultMedicines();
         for(Medicine m : medicines){
            medicineCard card = new medicineCard(m);
+           card.setSelectionListner(this::addToCart);
            productlistGrid.add(card);
         }
       productlistGrid.revalidate();
       productlistGrid.repaint();
+    }
+    
+//All qty and total     
+private final PosCart cart = new PosCart();
         
-        
+private final Map<CartItem, CartItemPanel> cartRows = new LinkedHashMap<>();
+
+private static final int CART_ROW_GAP = 6;
+
+ private static final java.util.Set<String> BLOCKED_RX_STATUSES = java.util.Set.of(
+            "EXPIRED", "CANCELLED", "CANCELED", "COMPLETED", "FULFILLED", "VOIDED");
+ 
+private static final class CartListPanel extends JPanel implements Scrollable{
+    
+    CartListPanel(){
+        super(new BorderLayout());
+    }
+    //Pin @Override
+        public java.awt.Dimension getPreferredScrollableViewportSize() {
+            return getPreferredSize();
+        }
+
+        @Override
+        public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return 16;
+        }
+
+        @Override
+        public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+            return Math.max(16, visibleRect.height - 16);
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportWidth() {
+            return true;
+        }
+
+        @Override
+        public boolean getScrollableTracksViewportHeight() {
+            return getParent() instanceof JViewport
+                    && getParent().getHeight() > getPreferredSize().height;
+        }
+    }
+
+    
+    private void setupCart() {
+       
+        cartItem.removeAll();
+        cartItem.setPreferredSize(null);
+        cartItem.setLayout(new BoxLayout(cartItem, BoxLayout.Y_AXIS));
+
+        CartListPanel cartHost = new CartListPanel();
+        cartHost.setBackground(Color.WHITE);
+        cartHost.add(cartItem, BorderLayout.NORTH);
+        scrollCartItem.setViewportView(cartHost);
+        scrollCartItem.getViewport().setBackground(Color.WHITE);
+        scrollCartItem.setHorizontalScrollBarPolicy(javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollCartItem.getVerticalScrollBar().setUnitIncrement(16);
+
+        emptyCartLabel = new JLabel("Cart is empty. Click a medicine to add it.");
+        emptyCartLabel.setForeground(new Color(153, 153, 153));
+        emptyCartLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        emptyCartLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
+
+        jButton2.addActionListener(e -> clearCart());               // "Clear cart"
+        btnCompleteSale.addActionListener(e -> completeSale());     // "Complete Sale & Print Receipt"
+
+        refreshCart();
+    }
+
+    // Events coming from the UI
+  //if medcard is clicked
+    private void addToCart(Medicine medicine) {
+        boolean isNewLine = cart.findByMedicineId(medicine.getMedicineId()) == null;
+        CartItem line = cart.addMedicine(medicine);
+        refreshCart();
+        if (isNewLine) {
+            scrollToCartRow(line);
+        }
+    }
+
+    private CartItemPanel createCartRow(CartItem line) {
+        return new CartItemPanel(line, new CartItemPanel.Listener() {
+            @Override
+            public void onQuantityChanged(CartItemPanel panel, CartItem item, int newQuantity) {
+            
+                if (cart.setQuantity(item, newQuantity) > 0) {
+                    panel.refresh();
+                    refreshSummary();
+                }
+            }
+
+            @Override
+            public void onRemoveRequested(CartItemPanel panel, CartItem item) {
+                cart.removeItem(item);
+                refreshCart();
+            }
+        });
+    }
+
+    private void clearCart() {
+        if (cart.isEmpty()) {
+            return;
+        }
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Remove all " + cart.getTotalItemCount() + " item(s) from the cart?",
+                "Clear cart", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (choice == JOptionPane.YES_OPTION) {
+            cart.clear();
+            refreshCart();
+        }
+    }
+
+    private void refreshCart() {
+        cartRows.keySet().retainAll(new HashSet<>(cart.getItems()));
+
+        cartItem.removeAll();
+        if (cart.isEmpty()) {
+            cartItem.add(emptyCartLabel);
+        } else {
+            for (CartItem line : cart.getItems()) {
+                CartItemPanel row = cartRows.computeIfAbsent(line, this::createCartRow);
+                row.refresh();
+                row.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
+                cartItem.add(row);
+                cartItem.add(Box.createVerticalStrut(CART_ROW_GAP));
+            }
+        }
+        cartItem.revalidate();
+        cartItem.repaint();
+
+        refreshSummary();
+    }
+
+    
+    //Discount and change
+    private BigDecimal getDiscountAmount() {
+        String type = String.valueOf(cbDiscountType.getSelectedItem());
+        if (!type.startsWith("PWD") && !type.startsWith("Senior")) {
+            return BigDecimal.ZERO;
+        }
+        return cart.getSubtotal().multiply(new BigDecimal("0.20"))
+                .setScale(2, java.math.RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal getDiscountedTotal() {
+        return cart.getSubtotal().subtract(getDiscountAmount());
+    }
+
+    private BigDecimal getCashReceived() {
+        try {
+            return new BigDecimal(cashRecievedTxt.getText().trim());
+        } catch (NumberFormatException ex) {
+            return null;
+        }
+    }
+
+    private void updatePaymentSummary() {
+        String discount = CartItemPanel.formatPeso(getDiscountAmount());
+        discountAmountValue.setText(discount);
+        DiscountValue.setText(discount);
+
+        BigDecimal cashReceived = getCashReceived();
+        BigDecimal change = cashReceived == null
+                ? BigDecimal.ZERO
+                : cashReceived.subtract(getDiscountedTotal()).max(BigDecimal.ZERO);
+        changeValue.setText(CartItemPanel.formatPeso(change));
+    }
+
+    private void refreshSummary() {
+        int units = cart.getTotalItemCount();
+        int rxLines = cart.getPrescriptionItemCount();
+
+        String text = units + (units == 1 ? " item" : " items") + " in the cart";
+        if (rxLines > 0) {
+            text += "  |  " + rxLines + " Rx";
+        }
+        lblTotalItem.setText(text);
+        subtotalValue.setText(CartItemPanel.formatPeso(cart.getSubtotal()));
+        totalDueValue.setText(CartItemPanel.formatPeso(getDiscountedTotal()));
+        updatePaymentSummary();
+    }
+
+    private void scrollToCartRow(CartItem line) {
+        CartItemPanel row = cartRows.get(line);
+        if (row != null) {
+            SwingUtilities.invokeLater(() -> cartItem.scrollRectToVisible(row.getBounds()));
+        }
+    }
+
+    // Checkout
+
+   
+    private void completeSale() {
+        if (cart.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "The cart is empty. Click a medicine to add it first.",
+                    "Nothing to check out", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        if (!verifyPrescriptions()) {
+            return; // the cart is left exactly as it was
+        }
+        proceedToCheckout();
+    }
+
+   
+    //Asking prescriptionID
+    private boolean verifyPrescriptions() {
+        List<CartItem> pending = cart.getUnverifiedPrescriptionItems();
+        if (pending.isEmpty()) {
+            return true;
+        }
+
+        PrescriptionFileRepository repository;
+        try {
+            repository = new PrescriptionFileRepository();
+        } catch (IllegalStateException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Prescription records could not be opened.\n" + ex.getMessage(),
+                    "Prescription verification", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        for (CartItem line : pending) {
+            if (!verifyPrescriptionLine(repository, line)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean verifyPrescriptionLine(PrescriptionFileRepository repository, CartItem line) {
+        // The "Rx" text field is only used as a starting value, never overwritten.
+        String suggestion = prescriptioRequired.getText().trim();
+        if (suggestion.equalsIgnoreCase("Rx")) {
+            suggestion = "";
+        }
+
+        String message = "Prescription required for " + line.getMedicine().getDisplayName()
+                + " (quantity " + line.getQuantity() + ").\nEnter the prescription ID:";
+
+        while (true) {
+            Object answer = JOptionPane.showInputDialog(this, message, "Prescription verification",
+                    JOptionPane.QUESTION_MESSAGE, null, null, suggestion);
+            if (answer == null) {
+                return false; // cancelled
+            }
+            String id = answer.toString().trim();
+            String problem = findPrescriptionProblem(repository, id, line);
+            if (problem == null) {
+                line.markPrescriptionVerified(id);
+                CartItemPanel row = cartRows.get(line);
+                if (row != null) {
+                    row.refresh();
+                }
+                return true;
+            }
+            message = problem + "\n\nEnter a valid prescription ID for "
+                    + line.getMedicine().getDisplayName() + ":";
+            suggestion = id;
+        }
+    }
+
+    // Returns why the prescription cannot cover this cart line, or null if it can. 
+    private String findPrescriptionProblem(PrescriptionFileRepository repository, String id, CartItem line) {
+        if (id.isEmpty()) {
+            return "A prescription ID is required.";
+        }
+
+        Optional<medistockModel.Prescription> found;
+        try {
+            found = repository.findById(id);
+        } catch (IOException | RuntimeException ex) {
+            return "Prescription records could not be read: " + ex.getMessage();
+        }
+        if (found.isEmpty()) {
+            return "No prescription with ID \"" + id + "\" was found.";
+        }
+
+        medistockModel.Prescription rx = found.get();
+        Medicine medicine = line.getMedicine();
+
+        String status = rx.getStatus() == null ? "" : rx.getStatus().trim();
+        if (BLOCKED_RX_STATUSES.contains(status.toUpperCase(Locale.ROOT))) {
+            return "Prescription " + rx.getPrescriptionId() + " is " + status.toLowerCase(Locale.ROOT) + ".";
+        }
+
+        // Expiry is checked only when it is stored as yyyy-MM-dd.
+        if (rx.getExpiryDate() != null) {
+            try {
+                if (LocalDate.parse(rx.getExpiryDate().trim()).isBefore(LocalDate.now())) {
+                    return "Prescription " + rx.getPrescriptionId() + " expired on " + rx.getExpiryDate().trim() + ".";
+                }
+            } catch (DateTimeParseException ignored) {
+                // Unknown date format: skip the expiry check.
+            }
+        }
+
+        String prescribed = rx.getMedicineName() == null ? "" : rx.getMedicineName().trim().toLowerCase(Locale.ROOT);
+        boolean sameMedicine = !prescribed.isEmpty()
+                && (prescribed.contains(medicine.getBrandName().toLowerCase(Locale.ROOT))
+                    || prescribed.contains(medicine.getGenericName().toLowerCase(Locale.ROOT)));
+        if (!sameMedicine) {
+            return "Prescription " + rx.getPrescriptionId() + " is for \"" + rx.getMedicineName()
+                    + "\", not " + medicine.getDisplayName() + ".";
+        }
+
+        if (rx.getRemainingQuantity() < line.getQuantity()) {
+            return "Prescription " + rx.getPrescriptionId() + " has only " + rx.getRemainingQuantity()
+                    + " unit(s) left, but the cart has " + line.getQuantity() + ".";
+        }
+        return null;
+    }
+
+    //Cart is non-empty and every Rx line is verified. Opens the receipt screen.
+  
+    private void proceedToCheckout() {
+        BigDecimal discount = getDiscountAmount();
+        if (discount.signum() > 0 && discountIdNo.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Enter the Senior/PWD ID number to apply the discount.",
+                    "Discount ID required", JOptionPane.ERROR_MESSAGE);
+            discountIdNo.requestFocusInWindow();
+            return;
+        }
+
+        BigDecimal cashReceived = getCashReceived();
+        if (cashReceived == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Enter a valid amount received.",
+                    "Invalid payment amount", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        BigDecimal total = cart.getSubtotal().subtract(discount);
+        if (cashReceived.compareTo(total) < 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Amount received is less than the total due.",
+                    "Insufficient payment", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        printReceipt receipt = new printReceipt();
+        receipt.setSaleData(cart, customerNameTxFd.getText().trim(),
+                String.valueOf(cbPaymentMethod.getSelectedItem()),
+                cashReceived, discount, total);
+        receipt.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        receipt.setLocationRelativeTo(this);
+        receipt.setVisible(true);
     }
 }
