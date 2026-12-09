@@ -4,19 +4,19 @@ package medistockModel;
 
 public class Prescription {
     
- private String prescriptionId;
-    private String patientName;
-    private int patientAge;
-    private String address;
-    private String patientContact;
-    private String doctorName;
-    private String prescriptionDate;
-    private String expiryDate;
-    private String medicineName;
-    private int authorizedQuantity;
+    private final String prescriptionId;
+    private final String patientName;
+    private final int patientAge;
+    private final String address;
+    private final String patientContact;
+    private final String doctorName;
+    private final String prescriptionDate;
+    private final String expiryDate;
+    private final String medicineName;
+    private final int authorizedQuantity;
     private int remainingQuantity;
-    private int refills;
-    private String directions;
+    private final int refills;
+    private final String directions;
     private String status;
 
     public Prescription(String prescriptionId, String patientName,

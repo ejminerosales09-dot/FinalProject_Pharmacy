@@ -2,66 +2,68 @@
 package medistockModel;
 
 
+
+import java.math.BigDecimal;
+
 public class Medicine {
-    
-    private String medicineId;
-    private String medicineName;
-    private String category;
-    private double price;
-    private int stockQuantity;
-    private String expiryDate;
-    private boolean prescriptionRequired;
+    private final String medicineId;
+    private final String sku;
+    private final String brandName;
+    private final String genericName;
+    private final String strength;
+    private final String dosageForm;
+    private final String category;
+    private final BigDecimal sellingPrice;
+    private final boolean prescriptionRequired;
 
-    public Medicine(String medicineId, String medicineName,
-            String category, double price, int stockQuantity,
-            String expiryDate, boolean prescriptionRequired) {
 
-        this.medicineId = medicineId;
-        this.medicineName = medicineName;
-        this.category = category;
-        this.price = price;
-        this.stockQuantity = stockQuantity;
-        this.expiryDate = expiryDate;
+    public Medicine(String medicineId, String sku, String brandName, String genericName,
+                    String strength, String dosageForm, String category,
+                    BigDecimal sellingPrice, boolean prescriptionRequired) {
+        
+        this.medicineId = medicineId.trim();
+        this.sku = sku.trim().toUpperCase();
+        this.brandName = brandName.trim();
+        this.genericName = genericName.trim();
+        this.strength = strength.trim();
+        this.dosageForm = dosageForm.trim();
+        this.category = category.trim();
+        this.sellingPrice = sellingPrice;
         this.prescriptionRequired = prescriptionRequired;
+
+       
     }
 
     public String getMedicineId() {
-        return medicineId;
+        return medicineId; 
     }
-
-    public String getMedicineName() {
-        return medicineName;
+    public String getSku() {
+        return sku; 
     }
-
-    public String getCategory() {
-        return category;
+    public String getBrandName() { 
+        return brandName;
     }
-
-    public double getPrice() {
-        return price;
+    public String getGenericName() {
+        return genericName; 
     }
-
-    public int getStockQuantity() {
-        return stockQuantity;
+    public String getStrength() {
+        return strength; }
+    public String getDosageForm() { 
+        return dosageForm; 
     }
-
-    public String getExpiryDate() {
-        return expiryDate;
+    public String getCategory() { 
+        return category; 
     }
-
+    public BigDecimal getSellingPrice() {
+        return sellingPrice; 
+    }
     public boolean isPrescriptionRequired() {
-        return prescriptionRequired;
+        return prescriptionRequired; 
     }
+    public String getDisplayName() { return brandName + " " + strength; }
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
+    
 
-    public void setStockQuantity(int stockQuantity) {
-        this.stockQuantity = stockQuantity;
-    }
-
-    public void setExpiryDate(String expiryDate) {
-        this.expiryDate = expiryDate;
-    }
 }
+    
+   

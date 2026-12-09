@@ -20,13 +20,11 @@ public class CartItemPanel extends javax.swing.JPanel {
                                       
        
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
-    @SuppressWarnings("unchecked")
-    
     private void initComponents() {
 
         jSpinner1 = new javax.swing.JSpinner();
         medName = new javax.swing.JLabel();
-        skuUnitPriceLabel = new javax.swing.JLabel();
+        medIdUnitPriceLabel = new javax.swing.JLabel();
         lblTotalValue = new javax.swing.JLabel();
         lblLineTotal = new javax.swing.JLabel();
         btnRemoveItems = new javax.swing.JButton();
@@ -38,18 +36,21 @@ public class CartItemPanel extends javax.swing.JPanel {
         medName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         medName.setText("Paracetamol 500 mg");
 
-        skuUnitPriceLabel.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        skuUnitPriceLabel.setForeground(new java.awt.Color(102, 102, 102));
-        skuUnitPriceLabel.setText("Med-324 - ₱5");
+        medIdUnitPriceLabel.setFont(new java.awt.Font("Segoe UI", 0, 8)); // NOI18N
+        medIdUnitPriceLabel.setForeground(new java.awt.Color(102, 102, 102));
+        medIdUnitPriceLabel.setText("Med-324 - ₱5");
 
-        lblTotalValue.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
+        lblTotalValue.setFont(new java.awt.Font("Segoe UI Black", 0, 10)); // NOI18N
         lblTotalValue.setText("₱5");
 
+        lblLineTotal.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         lblLineTotal.setText("Total");
 
-        btnRemoveItems.setFont(new java.awt.Font("Segoe UI Black", 0, 9)); // NOI18N
+        btnRemoveItems.setFont(new java.awt.Font("Segoe UI Black", 0, 8)); // NOI18N
         btnRemoveItems.setForeground(new java.awt.Color(255, 51, 51));
         btnRemoveItems.setText("Remove");
+
+        spnItemQuan.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -57,18 +58,16 @@ public class CartItemPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(skuUnitPriceLabel)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(medIdUnitPriceLabel)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(medName)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
                                 .addComponent(spnItemQuan, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(13, 13, 13)
-                        .addComponent(btnRemoveItems)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRemoveItems, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblLineTotal)
@@ -83,14 +82,14 @@ public class CartItemPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(medName)
                     .addComponent(spnItemQuan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRemoveItems, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnRemoveItems))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(skuUnitPriceLabel)
-                .addGap(21, 21, 21)
+                .addComponent(medIdUnitPriceLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotalValue)
                     .addComponent(lblLineTotal))
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -101,9 +100,8 @@ public class CartItemPanel extends javax.swing.JPanel {
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JLabel lblLineTotal;
     private javax.swing.JLabel lblTotalValue;
+    private javax.swing.JLabel medIdUnitPriceLabel;
     private javax.swing.JLabel medName;
-    private javax.swing.JLabel skuUnitPriceLabel;
     private javax.swing.JSpinner spnItemQuan;
-    
-}
     // End of variables declaration//GEN-END:variables
+}

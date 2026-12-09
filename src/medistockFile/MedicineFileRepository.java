@@ -9,7 +9,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import medistockModel.Medicine;
+/**import medistockModel.MedicineProduct; 
 
 public class MedicineFileRepository {
 
@@ -34,10 +34,10 @@ public class MedicineFileRepository {
     }
 
    
-    public List<Medicine> findAll() throws IOException {
+    public List<MedicineProduct> findAll() throws IOException {
         ensureStorage();
 
-        List<Medicine> medicines = new ArrayList<>();
+        List<MedicineProduct> medicines = new ArrayList<>();
 
         for (String line : Files.readAllLines(
                 FILE_PATH, StandardCharsets.UTF_8)) {
@@ -53,7 +53,7 @@ public class MedicineFileRepository {
             }
 
             try {
-                medicines.add(new Medicine(
+                medicines.add(new MedicineProduct(
                         data[0],
                         data[1],
                         data[2],
@@ -71,7 +71,7 @@ public class MedicineFileRepository {
     }
 
     
-    public Optional<Medicine> findById(String id)
+    public Optional<MedicineProduct> findById(String id)
             throws IOException {
 
         return findAll().stream()
@@ -81,7 +81,7 @@ public class MedicineFileRepository {
     }
 
    
-    public boolean save(Medicine medicine) throws IOException {
+    public boolean save(MedicineProduct medicine) throws IOException {
 
         if (findById(medicine.getMedicineId()).isPresent()) {
             return false;
@@ -99,10 +99,10 @@ public class MedicineFileRepository {
     }
 
    
-    public boolean update(Medicine updatedMedicine)
+    public boolean update(MedicineProduct updatedMedicine)
             throws IOException {
 
-        List<Medicine> medicines = findAll();
+        List<MedicineProduct> medicines = findAll();
         boolean found = false;
 
         for (int i = 0; i < medicines.size(); i++) {
@@ -127,7 +127,7 @@ public class MedicineFileRepository {
     
     public boolean delete(String id) throws IOException {
 
-        List<Medicine> medicines = findAll();
+        List<MedicineProduct> medicines = findAll();
 
         boolean removed = medicines.removeIf(
                 m -> m.getMedicineId().equalsIgnoreCase(id));
@@ -140,14 +140,14 @@ public class MedicineFileRepository {
     }
 
    
-    public List<Medicine> search(String keyword)
+    public List<MedicineProduct> search(String keyword)
             throws IOException {
 
-        List<Medicine> results = new ArrayList<>();
+        List<MedicineProduct> results = new ArrayList<>();
 
         String searchText = keyword.toLowerCase().trim();
 
-        for (Medicine medicine : findAll()) {
+        for (MedicineProduct medicine : findAll()) {
 
             if (medicine.getMedicineId()
                     .toLowerCase().contains(searchText)
@@ -162,12 +162,12 @@ public class MedicineFileRepository {
     }
 
     
-    public List<Medicine> findLowStock(int threshold)
+    public List<MedicineProduct> findLowStock(int threshold)
             throws IOException {
 
-        List<Medicine> results = new ArrayList<>();
+        List<MedicineProduct> results = new ArrayList<>();
 
-        for (Medicine medicine : findAll()) {
+        for (MedicineProduct medicine : findAll()) {
 
             if (medicine.getStockQuantity() <= threshold) {
                 results.add(medicine);
@@ -186,20 +186,20 @@ public class MedicineFileRepository {
                     "Stock quantity cannot be negative.");
         }
 
-        Optional<Medicine> result = findById(id);
+        Optional<MedicineProduct> result = findById(id);
 
         if (result.isEmpty()) {
             return false;
         }
 
-        Medicine medicine = result.get();
+        MedicineProduct medicine = result.get();
         medicine.setStockQuantity(newQuantity);
 
         return update(medicine);
     }
 
    
-    private String toRecord(Medicine medicine) {
+    private String toRecord(MedicineProduct medicine) {
 
         return String.join("|",
                 medicine.getMedicineId(),
@@ -214,12 +214,12 @@ public class MedicineFileRepository {
     }
 
    
-    private void writeAll(List<Medicine> medicines)
+    private void writeAll(List<MedicineProduct> medicines)
             throws IOException {
 
         List<String> records = new ArrayList<>();
 
-        for (Medicine medicine : medicines) {
+        for (MedicineProduct medicine : medicines) {
             records.add(toRecord(medicine));
         }
 
@@ -230,3 +230,4 @@ public class MedicineFileRepository {
                 StandardOpenOption.TRUNCATE_EXISTING);
     }
 }
+*/
