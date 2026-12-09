@@ -85,6 +85,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jPanel5 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
+        jPanel13 = new javax.swing.JPanel();
+        jPanel15 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         cartPnl = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
@@ -438,37 +440,69 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
         productlistGrid.add(jPanel8);
 
+        jPanel13.setPreferredSize(new java.awt.Dimension(170, 150));
+
+        javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
+        jPanel13.setLayout(jPanel13Layout);
+        jPanel13Layout.setHorizontalGroup(
+            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 176, Short.MAX_VALUE)
+        );
+        jPanel13Layout.setVerticalGroup(
+            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 140, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
+        jPanel15.setLayout(jPanel15Layout);
+        jPanel15Layout.setHorizontalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 176, Short.MAX_VALUE)
+        );
+        jPanel15Layout.setVerticalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 140, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout pnlMedCatalogLayout = new javax.swing.GroupLayout(pnlMedCatalog);
         pnlMedCatalog.setLayout(pnlMedCatalogLayout);
         pnlMedCatalogLayout.setHorizontalGroup(
             pnlMedCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMedCatalogLayout.createSequentialGroup()
-                .addComponent(topBarCatalog, javax.swing.GroupLayout.PREFERRED_SIZE, 653, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(pnlMedCatalogLayout.createSequentialGroup()
                 .addGroup(pnlMedCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMedCatalogLayout.createSequentialGroup()
-                        .addContainerGap()
+                        .addGap(6, 6, 6)
                         .addComponent(jLabel4))
+                    .addComponent(topBarCatalog, javax.swing.GroupLayout.PREFERRED_SIZE, 653, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlMedCatalogLayout.createSequentialGroup()
                         .addGap(24, 24, 24)
-                        .addComponent(productlistGrid, javax.swing.GroupLayout.PREFERRED_SIZE, 570, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(pnlMedCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(productlistGrid, javax.swing.GroupLayout.PREFERRED_SIZE, 570, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlMedCatalogLayout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(115, 115, 115))
         );
         pnlMedCatalogLayout.setVerticalGroup(
             pnlMedCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMedCatalogLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(6, 6, 6)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(5, 5, 5)
                 .addComponent(topBarCatalog, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(45, 45, 45)
                 .addComponent(productlistGrid, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlMedCatalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(227, 227, 227))
         );
 
         jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(24, 40, 61));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Point of Sale");
 
         cartPnl.setBackground(new java.awt.Color(255, 255, 255));
@@ -585,6 +619,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jLabel8.setPreferredSize(new java.awt.Dimension(119, 45));
         jLabel8.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
+        lblTotalItem.setBackground(new java.awt.Color(255, 255, 255));
+        lblTotalItem.setForeground(new java.awt.Color(0, 0, 0));
         lblTotalItem.setText("2 items in the cart");
 
         jButton2.setFont(new java.awt.Font("Segoe UI Black", 0, 10)); // NOI18N
@@ -599,8 +635,13 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         });
 
         customerNameTxFd.setText("Walk-in-Customer");
+        customerNameTxFd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                customerNameTxFdActionPerformed(evt);
+            }
+        });
 
-        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PWD", "Item 2", "Item 3", "Item 4" }));
+        cbDiscountType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PWD", "Senior Citizen", "Pregnant", " " }));
 
         prescriptioRequired.setText("Rx");
         prescriptioRequired.addActionListener(new java.awt.event.ActionListener() {
@@ -609,7 +650,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
             }
         });
 
-        cbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Item 2", "Item 3", "Item 4" }));
+        cbPaymentMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cash", "Visa Card", "Master Card", " " }));
 
         cashRecievedTxt.setText("jTextField2");
 
@@ -844,6 +885,10 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         
     }//GEN-LAST:event_prescriptioRequiredActionPerformed
 
+    private void customerNameTxFdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customerNameTxFdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_customerNameTxFdActionPerformed
+
     
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new PointofSaleFrame().setVisible(true));
@@ -883,6 +928,8 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
+    private javax.swing.JPanel jPanel13;
+    private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
