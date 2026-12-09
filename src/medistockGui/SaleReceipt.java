@@ -1,6 +1,4 @@
-
 package medistockGui;
-
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import java.awt.Color;
@@ -8,16 +6,13 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.SwingConstants;
 
-
 public class SaleReceipt extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SaleReceipt.class.getName());
 
-  
     public SaleReceipt() {
         initComponents();
 
-        
         if (java.beans.Beans.isDesignTime()) {
             return;
         }
@@ -29,16 +24,16 @@ public class SaleReceipt extends javax.swing.JFrame {
     }
 
     private void installNavigationIcons() {
-       btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
-       btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
-       btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
-       btnInventory.setIcon(new FlatSVGIcon("mediResources/btnInvetoryIcon.svg", 20, 20));
-       btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
+        btnDashboard.setIcon(new FlatSVGIcon("mediResources/btnDashboard.svg", 20, 20));
+        btnPOS.setIcon(new FlatSVGIcon("mediResources/btnPOS.svg", 20, 20));
+        btnPrescription.setIcon(new FlatSVGIcon("mediResources/btnPrescription.svg", 20, 20));
+        btnInventory.setIcon(new FlatSVGIcon("mediResources/btnInvetoryIcon.svg", 20, 20));
+        btnSaleReceipt.setIcon(new FlatSVGIcon("mediResources/rbtReceipt.svg", 20, 20));
     }
 
-
-    /** Opens the workspace for the signed-in user. */
-                                                      
+    /**
+     * Opens the workspace for the signed-in user.
+     */
     public SaleReceipt(String displayName) {
         this();
         if (displayName != null && !displayName.isBlank()) {
@@ -46,7 +41,6 @@ public class SaleReceipt extends javax.swing.JFrame {
         }
     }
 
-  
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -63,18 +57,18 @@ public class SaleReceipt extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
-        jButton3 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
-        jButton9 = new javax.swing.JButton();
-        jButton10 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
-        jButton12 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
-        jButton14 = new javax.swing.JButton();
-        jButton15 = new javax.swing.JButton();
+        jBtn8 = new javax.swing.JButton();
+        jBtn9 = new javax.swing.JButton();
+        jBtn4 = new javax.swing.JButton();
+        jBtn5 = new javax.swing.JButton();
+        jBtn6 = new javax.swing.JButton();
+        jBtn1 = new javax.swing.JButton();
+        jBtn2 = new javax.swing.JButton();
+        jBtn3 = new javax.swing.JButton();
+        jBtn0 = new javax.swing.JButton();
+        jBtnDecimal = new javax.swing.JButton();
+        jBtnClear = new javax.swing.JButton();
+        jBtn7 = new javax.swing.JButton();
         jPanel5 = new javax.swing.JPanel();
         jButton4 = new javax.swing.JButton();
         jButton16 = new javax.swing.JButton();
@@ -199,53 +193,113 @@ public class SaleReceipt extends javax.swing.JFrame {
         jPanel4.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton3.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton3.setText("8");
-        jPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 0, 60, 60));
+        jBtn8.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn8.setText("8");
+        jBtn8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn8ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn8, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 0, 60, 60));
 
-        jButton5.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton5.setText("9");
-        jPanel4.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, 60, 60));
+        jBtn9.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn9.setText("9");
+        jBtn9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn9ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn9, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, 60, 60));
 
-        jButton6.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton6.setText("4");
-        jPanel4.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 60, 60));
+        jBtn4.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn4.setText("4");
+        jBtn4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn4ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 60, 60));
 
-        jButton7.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton7.setText("5");
-        jPanel4.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, 60, 60));
+        jBtn5.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn5.setText("5");
+        jBtn5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn5ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn5, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, 60, 60));
 
-        jButton8.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton8.setText("6");
-        jPanel4.add(jButton8, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 60, 60));
+        jBtn6.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn6.setText("6");
+        jBtn6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn6ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn6, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 60, 60));
 
-        jButton9.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton9.setText("1");
-        jPanel4.add(jButton9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 60, 60));
+        jBtn1.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn1.setText("1");
+        jBtn1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn1ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 60, 60));
 
-        jButton10.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton10.setText("2");
-        jPanel4.add(jButton10, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 140, 60, 60));
+        jBtn2.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn2.setText("2");
+        jBtn2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn2ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 140, 60, 60));
 
-        jButton11.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton11.setText("3");
-        jPanel4.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 140, 60, 60));
+        jBtn3.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn3.setText("3");
+        jBtn3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn3ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn3, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 140, 60, 60));
 
-        jButton12.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton12.setText("0");
-        jPanel4.add(jButton12, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 60, 60));
+        jBtn0.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn0.setText("0");
+        jBtn0.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn0ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn0, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 60, 60));
 
-        jButton13.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton13.setText(".");
-        jPanel4.add(jButton13, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 210, 60, 60));
+        jBtnDecimal.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtnDecimal.setText(".");
+        jBtnDecimal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnDecimalActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtnDecimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 210, 60, 60));
 
-        jButton14.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton14.setText("C");
-        jPanel4.add(jButton14, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 210, 60, 60));
+        jBtnClear.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtnClear.setText("C");
+        jBtnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtnClearActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 210, 60, 60));
 
-        jButton15.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        jButton15.setText("7");
-        jPanel4.add(jButton15, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 60, 60));
+        jBtn7.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        jBtn7.setText("7");
+        jBtn7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBtn7ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jBtn7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 60, 60));
 
         topbarPanel.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 200, 270));
 
@@ -486,7 +540,7 @@ public class SaleReceipt extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(sidebarPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(topbarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 770, Short.MAX_VALUE))
+                .addComponent(topbarPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 870, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -539,7 +593,124 @@ public class SaleReceipt extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jBtnExitActionPerformed
 
-    
+    private void jBtn0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn0ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn0.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn0.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn0ActionPerformed
+
+    private void jBtn1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn1ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn1.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn1.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn1ActionPerformed
+
+    private void jBtn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn2ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn2.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn2.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn2ActionPerformed
+
+    private void jBtn3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn3ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn3.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn3.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn3ActionPerformed
+
+    private void jBtn4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn4ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn4.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn4.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn4ActionPerformed
+
+    private void jBtn5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn5ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn5.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn5.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn5ActionPerformed
+
+    private void jBtn6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn6ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn6.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn6.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn6ActionPerformed
+
+    private void jBtn7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn7ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn7.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn7.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn7ActionPerformed
+
+    private void jBtn8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn8ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn8.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn8.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn8ActionPerformed
+
+    private void jBtn9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtn9ActionPerformed
+        String pressCalc = jTxtDisplay.getText();
+
+        if (pressCalc == "") {
+            jTxtDisplay.setText(jBtn9.getText());
+        } else {
+            pressCalc = jTxtDisplay.getText() + jBtn9.getText();
+            jTxtDisplay.setText(pressCalc);
+        }
+    }//GEN-LAST:event_jBtn9ActionPerformed
+
+    private void jBtnDecimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnDecimalActionPerformed
+    }//GEN-LAST:event_jBtnDecimalActionPerformed
+
+    private void jBtnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnClearActionPerformed
+        jTxtDisplay.setText("");
+        jTxtChange.setText("");
+    }//GEN-LAST:event_jBtnClearActionPerformed
+
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new SaleReceipt().setVisible(true));
     }
@@ -550,18 +721,24 @@ public class SaleReceipt extends javax.swing.JFrame {
     private javax.swing.JButton btnPOS;
     private javax.swing.JButton btnPrescription;
     private javax.swing.JButton btnSaleReceipt;
+    private javax.swing.JButton jBtn0;
+    private javax.swing.JButton jBtn1;
+    private javax.swing.JButton jBtn2;
+    private javax.swing.JButton jBtn3;
+    private javax.swing.JButton jBtn4;
+    private javax.swing.JButton jBtn5;
+    private javax.swing.JButton jBtn6;
+    private javax.swing.JButton jBtn7;
+    private javax.swing.JButton jBtn8;
+    private javax.swing.JButton jBtn9;
+    private javax.swing.JButton jBtnClear;
+    private javax.swing.JButton jBtnDecimal;
     private javax.swing.JButton jBtnExit;
     private javax.swing.JButton jBtnPay;
     private javax.swing.JButton jBtnPrint;
     private javax.swing.JButton jBtnRemove;
     private javax.swing.JButton jBtnReset;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
-    private javax.swing.JButton jButton14;
-    private javax.swing.JButton jButton15;
     private javax.swing.JButton jButton16;
     private javax.swing.JButton jButton17;
     private javax.swing.JButton jButton18;
@@ -572,13 +749,7 @@ public class SaleReceipt extends javax.swing.JFrame {
     private javax.swing.JButton jButton23;
     private javax.swing.JButton jButton24;
     private javax.swing.JButton jButton26;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JButton jButton9;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -615,5 +786,5 @@ public class SaleReceipt extends javax.swing.JFrame {
     private javax.swing.JPanel sidebarPanel;
     private javax.swing.JPanel topbarPanel;
     // End of variables declaration//GEN-END:variables
-    
+
 }
