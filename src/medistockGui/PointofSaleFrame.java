@@ -135,6 +135,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         btnPOS = new javax.swing.JButton();
         btnSaleReceipt = new javax.swing.JButton();
         lblWorkspace = new javax.swing.JLabel();
+        btnPOS1 = new javax.swing.JButton();
         contentPanel = new javax.swing.JPanel();
         topbarPanel = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -267,6 +268,19 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         lblWorkspace.setForeground(new java.awt.Color(255, 255, 255));
         lblWorkspace.setText("MAIN WORKSPACE");
 
+        btnPOS1.setBackground(new java.awt.Color(23, 53, 109));
+        btnPOS1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
+        btnPOS1.setForeground(new java.awt.Color(255, 255, 255));
+        btnPOS1.setText("Point of Sale");
+        btnPOS1.setBorderPainted(false);
+        btnPOS1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnPOS1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnPOS1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPOS1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout sidebarPanelLayout = new javax.swing.GroupLayout(sidebarPanel);
         sidebarPanel.setLayout(sidebarPanelLayout);
         sidebarPanelLayout.setHorizontalGroup(
@@ -286,6 +300,11 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                         .addGap(31, 31, 31)
                         .addComponent(lblWorkspace)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, sidebarPanelLayout.createSequentialGroup()
+                    .addContainerGap(26, Short.MAX_VALUE)
+                    .addComponent(btnPOS1, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(12, 12, 12)))
         );
         sidebarPanelLayout.setVerticalGroup(
             sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -301,6 +320,11 @@ public class PointofSaleFrame extends javax.swing.JFrame {
                 .addGap(3, 3, 3)
                 .addComponent(btnSaleReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(sidebarPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(sidebarPanelLayout.createSequentialGroup()
+                    .addGap(212, 212, 212)
+                    .addComponent(btnPOS1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(393, Short.MAX_VALUE)))
         );
 
         contentPanel.setBackground(new java.awt.Color(244, 247, 251));
@@ -338,7 +362,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, 17, Short.MAX_VALUE)
+                .addComponent(userName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(1, 1, 1)
                 .addComponent(userRole, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -890,6 +914,10 @@ public class PointofSaleFrame extends javax.swing.JFrame {
 
     }//GEN-LAST:event_discountIdNoActionPerformed
 
+    private void btnPOS1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPOS1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPOS1ActionPerformed
+
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new PointofSaleFrame().setVisible(true));
     }
@@ -901,6 +929,7 @@ public class PointofSaleFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnCompleteSale;
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnPOS;
+    private javax.swing.JButton btnPOS1;
     private javax.swing.JButton btnSaleReceipt;
     private javax.swing.JPanel cartItem;
     private javax.swing.JPanel cartPnl;
